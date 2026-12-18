@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131c">
-  <meta name="description" content="Ricardo Pinto. Player profile. Número 20.">
-  <title>Ricardo Pinto | Player Profile</title>
+  <meta name="description" content="Ricardo Pinto. O número 20.">
+  <title>Ricardo Pinto | O Verdadeiro Ricardinho</title>
 
   <style>
     :root {
@@ -340,61 +340,6 @@
       margin-top: 5px;
     }
 
-    .replay {
-      background: linear-gradient(135deg, #272c3b, #171c28);
-      border: 1px solid rgba(245,213,71,.35);
-      border-radius: 22px;
-      overflow: hidden;
-    }
-
-    .replay-top {
-      background: var(--yellow);
-      color: #151515;
-      padding: 12px 20px;
-      font-size: .75rem;
-      font-weight: 1000;
-      letter-spacing: 2px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .replay-content {
-      padding: 25px;
-    }
-
-    .replay-title {
-      font-size: clamp(1.7rem, 4vw, 2.7rem);
-      font-weight: 1000;
-      line-height: 1.05;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .replay-image {
-      width: 100%;
-      max-height: 620px;
-      object-fit: contain;
-      background: #0c0f16;
-      border-radius: 12px;
-      cursor: zoom-in;
-      display: block;
-    }
-
-    .replay-caption {
-      margin-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .replay-caption strong {
-      color: var(--yellow);
-    }
-
     .gallery {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -429,21 +374,88 @@
       font-weight: 700;
     }
 
-    .final-box {
-      text-align: center;
-      background: linear-gradient(135deg, #292d3a, #171c28);
-      border: 1px solid rgba(245,213,71,.25);
-      border-radius: 22px;
-      padding: 45px 25px;
+    /* Último capítulo */
+
+    .final-chapter {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245,213,71,.12), transparent 45%),
+        #121722;
+      border-top: 1px solid rgba(245,213,71,.2);
+      padding: 85px 0;
     }
 
-    .final-box h2 {
+    .chapter-label {
+      color: var(--yellow);
+      font-size: .8rem;
+      font-weight: 1000;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .chapter-title {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      font-weight: 1000;
+      text-transform: uppercase;
+      max-width: 900px;
+      margin-bottom: 28px;
+    }
+
+    .replay {
+      background: linear-gradient(135deg, #272c3b, #171c28);
+      border: 1px solid rgba(245,213,71,.35);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .replay-top {
+      background: var(--yellow);
+      color: #151515;
+      padding: 12px 20px;
+      font-size: .75rem;
+      font-weight: 1000;
+      letter-spacing: 2px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .replay-content {
+      padding: 25px;
+    }
+
+    .replay-image {
+      width: 100%;
+      max-height: 650px;
+      object-fit: contain;
+      background: #0c0f16;
+      border-radius: 12px;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .replay-caption {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .replay-caption strong {
       color: var(--yellow);
     }
 
-    .final-box p {
-      color: var(--muted);
-      margin-top: 15px;
+    .photo-placeholder {
+      display: none;
+      padding: 45px 20px;
+      text-align: center;
+      background: #10131c;
+      border-radius: 12px;
+      color: #9ba5b5;
     }
 
     footer {
@@ -549,139 +561,145 @@
 
 <header>
   <div class="container nav">
-    <div class="logo">RP20™</div>
+    <div class="logo">RICARDINHO 20</div>
     <nav class="nav-links">
-      <a href="#historia">História</a>
-      <a href="#status">Status</a>
-      <a href="#momento">O Momento</a>
+      <a href="#historia">Percurso</a>
+      <a href="#estado">Estado</a>
       <a href="#galeria">Galeria</a>
+      <a href="#momento">O momento</a>
     </nav>
   </div>
 </header>
 
 <main>
 
+  <!-- APRESENTAÇÃO -->
+
   <div class="container">
     <div class="hero">
       <div>
-        <div class="eyebrow">Official Player Profile · Nº 20</div>
+        <div class="eyebrow">Ficha do jogador · Número 20</div>
         <h1>Ricardo <span>Pinto.</span></h1>
         <p class="hero-description">
-          Uma carreira no futsal. Alguns momentos inesquecíveis.
-          Uma confiança absolutamente inabalável.
-          E um joelho que já viu melhores dias.
+          Ala de futsal, com passagens por vários clubes do panorama
+          nacional e uma experiência ao serviço da Seleção Nacional.
+          Atualmente representa a AD São Mateus.
         </p>
 
         <div class="hero-tags">
           <span class="tag">ALA</span>
-          <span class="tag">Nº 20</span>
+          <span class="tag">N.º 20</span>
           <span class="tag">AD SÃO MATEUS</span>
           <span class="tag">PORTUGAL 🇵🇹</span>
         </div>
       </div>
 
       <div class="player-card">
-        <div class="eyebrow">Player card</div>
+        <div class="eyebrow">Ficha técnica</div>
         <div class="player-number">20</div>
         <div class="player-name">Ricardo Pinto</div>
         <div class="player-club">AD São Mateus</div>
-        <div class="rating">RATING: NÃO DISCUTÍVEL</div>
+        <div class="rating">CLASSIFICAÇÃO: SEGREDO</div>
       </div>
     </div>
   </div>
 
+  <!-- HISTÓRIA -->
+
   <section id="historia">
     <div class="container">
       <div class="section-heading">
-        <div class="eyebrow">Player career</div>
-        <h2>Como é que chegámos aqui?</h2>
+        <div class="eyebrow">Percurso desportivo</div>
+        <h2>O percurso até ao número 20</h2>
         <p class="section-intro">
-          Antes do número 20, já havia muita história.
-          Entre pavilhões, balneários, viagens e jogos,
-          Ricardo Pinto foi construindo o seu percurso no futsal.
+          Os clubes que fizeram parte do percurso de Ricardo Pinto
+          no futsal.
         </p>
       </div>
 
       <div class="story-box">
         <p>
-          O futsal não apareceu por acaso na vida de Ricardo Pinto.
-          Foi uma parte importante do seu percurso durante muitos anos,
-          levando-o a representar diferentes clubes e a competir em
-          vários contextos.
+          Ricardo Pinto construiu o seu percurso desportivo no futsal
+          português, representando vários clubes ao longo da carreira.
+          Passou pelo Freixieiro e pela AD Fundão, antes de representar
+          o SC Braga nas épocas de 2018/19 e 2019/20.
         </p>
+
         <p>
-          Pelo caminho passou por clubes como o Freixieiro, AD Fundão,
-          SC Braga, AD Modicus e Rio Ave. Teve também a oportunidade
-          de representar Portugal ao serviço da Seleção Nacional.
+          Seguiram-se passagens pela AD Modicus e pelo Rio Ave.
+          Durante este percurso, teve também a oportunidade de vestir
+          a camisola da Seleção Nacional.
         </p>
+
         <p>
-          Atualmente continua a jogar pela AD São Mateus.
-          A história continua, os jogos também e, aparentemente,
-          a confiança nunca esteve em causa.
+          Atualmente representa a AD São Mateus, onde continua a
+          competir. O número 20 mantém-se em atividade — embora
+          alguns componentes já peçam uma revisão.
         </p>
       </div>
 
       <div class="clubs-grid">
         <div class="club">
-          <div class="club-number">01 / CLUB</div>
+          <div class="club-number">01 · CLUBE</div>
           <h3>Freixieiro</h3>
-          <p>Um dos capítulos do percurso.</p>
+          <p>Uma das primeiras etapas do percurso.</p>
         </div>
 
         <div class="club">
-          <div class="club-number">02 / CLUB</div>
+          <div class="club-number">02 · CLUBE</div>
           <h3>AD Fundão</h3>
-          <p>Mais uma etapa no futsal nacional.</p>
+          <p>Mais uma passagem pelo futsal nacional.</p>
         </div>
 
         <div class="club">
-          <div class="club-number">03 / CLUB</div>
+          <div class="club-number">03 · CLUBE</div>
           <h3>SC Braga</h3>
           <p>Épocas 2018/19 e 2019/20.</p>
         </div>
 
         <div class="club">
-          <div class="club-number">04 / CLUB</div>
+          <div class="club-number">04 · CLUBE</div>
           <h3>AD Modicus</h3>
-          <p>Mais um capítulo da carreira.</p>
+          <p>Continuação do percurso desportivo.</p>
         </div>
 
         <div class="club">
-          <div class="club-number">05 / CLUB</div>
+          <div class="club-number">05 · CLUBE</div>
           <h3>Rio Ave</h3>
-          <p>O percurso continuou.</p>
+          <p>Mais uma camisola no currículo.</p>
         </div>
 
         <div class="club current">
-          <div class="club-number">06 / CLUB</div>
+          <div class="club-number">06 · CLUBE</div>
           <h3>AD São Mateus</h3>
-          <p>O capítulo atual.</p>
-          <span class="current-label">● ATUALMENTE EM CAMPO</span>
+          <p>O clube que representa atualmente.</p>
+          <span class="current-label">● CLUBE ATUAL</span>
         </div>
       </div>
 
       <div class="national">
         <div class="flag">🇵🇹</div>
         <div>
-          <h3>Ao serviço de Portugal</h3>
+          <h3>Seleção Nacional</h3>
           <p>
-            Também vestiu as cores da Seleção Nacional.
-            Sim, estamos a falar do mesmo Ricardo Pinto.
+            Também representou Portugal ao serviço da Seleção Nacional.
+            Um capítulo que não aparece todos os dias num currículo.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="status">
+  <!-- ESTADO DO JOGADOR -->
+
+  <section id="estado">
     <div class="container">
       <div class="section-heading">
-        <div class="eyebrow">Player attributes</div>
+        <div class="eyebrow">Avaliação interna</div>
         <h2>Estado do jogador</h2>
         <p class="section-intro">
-          Avaliação técnica altamente credível.
-          Os valores foram determinados por uma equipa independente
-          de especialistas do balneário.
+          Dados recolhidos através de uma análise rigorosa,
+          realizada por elementos devidamente qualificados do balneário.
         </p>
       </div>
 
@@ -689,25 +707,25 @@
         <div class="stat">
           <div class="stat-value">99</div>
           <div class="stat-label">Técnica</div>
-          <div class="stat-note">Sem comentários.</div>
+          <div class="stat-note">Valor sujeito a discussão.</div>
         </div>
 
         <div class="stat">
           <div class="stat-value">100</div>
           <div class="stat-label">Confiança</div>
-          <div class="stat-note">Mesmo depois de falhar.</div>
+          <div class="stat-note">Sem necessidade de validação.</div>
         </div>
 
         <div class="stat">
           <div class="stat-value bad">-2</div>
           <div class="stat-label">Joelho</div>
-          <div class="stat-note">A manutenção está pendente.</div>
+          <div class="stat-note">Revisão técnica recomendada.</div>
         </div>
 
         <div class="stat">
           <div class="stat-value">∞</div>
           <div class="stat-label">Histórias</div>
-          <div class="stat-note">Algumas difíceis de confirmar.</div>
+          <div class="stat-note">Material para várias épocas.</div>
         </div>
       </div>
 
@@ -736,28 +754,40 @@
     </div>
   </section>
 
-  <section id="momento">
+  <!-- GALERIA -->
+
+  <section id="galeria">
     <div class="container">
       <div class="section-heading">
-        <div class="eyebrow">Instant replay · Special edition</div>
-        <h2>O momento.</h2>
+        <div class="eyebrow">Arquivo fotográfico</div>
+        <h2>Registos de carreira</h2>
         <p class="section-intro">
-          Há jogadas que ficam na memória.
-          Esta merece transmissão em horário nobre.
+          Algumas imagens de diferentes momentos do percurso
+          desportivo de Ricardo Pinto.
         </p>
       </div>
 
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- ÚLTIMO CAPÍTULO -->
+
+  <section id="momento" class="final-chapter">
+    <div class="container">
+      <div class="chapter-label">Último capítulo · Registo histórico</div>
+
+      <h2 class="chapter-title">
+        O dia em que o Ricardinho encontrou o verdadeiro Ricardinho.
+      </h2>
+
       <div class="replay">
         <div class="replay-top">
-          <span>INSTANT REPLAY</span>
-          <span>HISTORIC MOMENT™</span>
+          <span>REPETIÇÃO DO MOMENTO</span>
+          <span>ARQUIVO CONFIDENCIAL</span>
         </div>
 
         <div class="replay-content">
-          <div class="replay-title">
-            O dia em que o Ricardinho encontrou o verdadeiro Ricardinho.
-          </div>
-
           <img
             class="replay-image"
             src="images/photo20.png"
@@ -766,46 +796,25 @@
             onerror="this.style.display='none'; document.getElementById('photo20-placeholder').style.display='block';"
           >
 
-          <div id="photo20-placeholder" style="display:none; padding:45px 20px; text-align:center; background:#10131c; border-radius:12px; color:#9ba5b5;">
+          <div id="photo20-placeholder" class="photo-placeholder">
             <div style="font-size:3rem;">📸</div>
-            <strong>O momento ainda está a ser carregado...</strong>
-            <p style="font-size:.8rem; margin-top:8px;">Adicionar images/photo20.png</p>
+            <strong>O registo ainda não foi adicionado.</strong>
+            <p style="font-size:.8rem; margin-top:8px;">
+              Colocar a fotografia em images/photo20.png
+            </p>
           </div>
 
           <div class="replay-caption">
-            <span><strong>Ricardo Pinto:</strong> execução de classe mundial.</span>
-            <span><strong>Panny Varela:</strong> "Uhhh! Damn!"</span>
+            <span>
+              <strong>Ricardo Pinto:</strong>
+              execução tecnicamente irrepreensível.
+            </span>
+            <span>
+              <strong>Panny Varela:</strong>
+              «Uhhh! Damn!»
+            </span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="galeria">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">The archives</div>
-        <h2>Galeria de momentos</h2>
-        <p class="section-intro">
-          Uma seleção de registos fotográficos.
-          A qualidade das fotografias é variável.
-          A confiança do protagonista, não.
-        </p>
-      </div>
-
-      <div class="gallery" id="gallery"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="final-box">
-        <div class="eyebrow">End of report · Not end of career</div>
-        <h2>RICARDO PINTO EXPERIENCE</h2>
-        <p>
-          Continua em campo. Continua a jogar.
-          E continua a achar que ainda dá para fazer mais uma.
-        </p>
       </div>
     </div>
   </section>
@@ -814,11 +823,14 @@
 
 <footer>
   <div class="container">
-    RP20™ · PLAYER PROFILE · Desenvolvido sem qualquer autorização da FIFA.
+    Ricardo Pinto · Número 20
     <br>
-    Todas as avaliações são altamente científicas. Ou não.
+    Página criada para fins recreativos. As classificações não foram
+    homologadas por nenhuma entidade desportiva.
   </div>
 </footer>
+
+<!-- AMPLIAR FOTOGRAFIAS -->
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
   <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
@@ -826,29 +838,29 @@
 </div>
 
 <script>
-  const captions = [
+  const legendas = [
     "A concentração antes do apito inicial.",
-    "A confiança de quem sabe o que faz.",
-    "Mais um dia normal no escritório.",
+    "Um momento de preparação.",
+    "Mais um dia no pavilhão.",
     "Aquecimento ou sessão fotográfica?",
-    "O olhar de quem já viu tudo.",
-    "A classe não se compra.",
-    "O jogo começa na cabeça.",
-    "Quando o treinador diz para simplificar.",
-    "Aquele toque especial.",
+    "O olhar de quem já conhece o jogo.",
+    "A preparar a próxima jogada.",
+    "A confiança mantém-se.",
+    "Quando o treinador pede simplicidade.",
+    "Um toque de classe.",
     "A postura de um profissional.",
-    "Não foi sorte. Foi planeado.",
+    "Mais um momento em campo.",
     "A preparar mais uma jogada.",
-    "O futebol é simples. Às vezes.",
-    "A confiança continua intacta.",
-    "Mais um capítulo.",
-    "O protagonista não descansa.",
-    "A arte de estar no sítio certo.",
+    "O futsal também é feito destes momentos.",
     "Concentração máxima.",
-    "O número 20 em ação."
+    "Mais uma etapa do percurso.",
+    "O número 20 em ação.",
+    "A arte de estar no sítio certo.",
+    "Mais um registo para o arquivo.",
+    "O protagonista em campo."
   ];
 
-  const gallery = document.getElementById("gallery");
+  const galeria = document.getElementById("gallery");
 
   for (let i = 1; i <= 19; i++) {
     const item = document.createElement("div");
@@ -864,13 +876,13 @@
       item.remove();
     };
 
-    const caption = document.createElement("div");
-    caption.className = "gallery-caption";
-    caption.textContent = captions[i - 1];
+    const legenda = document.createElement("div");
+    legenda.className = "gallery-caption";
+    legenda.textContent = legendas[i - 1];
 
     item.appendChild(img);
-    item.appendChild(caption);
-    gallery.appendChild(item);
+    item.appendChild(legenda);
+    galeria.appendChild(item);
   }
 
   function openLightbox(src) {
