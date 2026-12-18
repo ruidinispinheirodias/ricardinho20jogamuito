@@ -4,51 +4,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101312">
-  <meta name="description" content="Ricardo Pinto — Simplesmente Diferente. Uma homenagem ao percurso de um jogador de futsal.">
-  <title>Ricardo Pinto — Simplesmente Diferente™</title>
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Ricardo Pinto. Player profile. Número 20.">
+  <title>Ricardo Pinto | Player Profile</title>
+
   <style>
     :root {
-      --bg: #101312;
-      --panel: #191f1d;
-      --panel2: #202825;
-      --text: #f4f4ec;
-      --muted: #aab4ae;
-      --yellow: #e8ff55;
-      --cyan: #62e6d0;
-      --line: #303a35;
+      --bg: #10131c;
+      --panel: #191f2c;
+      --panel2: #202838;
+      --yellow: #f5d547;
+      --green: #63e6a5;
+      --red: #ff6868;
+      --text: #f5f6fa;
+      --muted: #9ba5b5;
+      --border: rgba(255,255,255,.09);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(245,213,71,.09), transparent 25%),
+        var(--bg);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.6;
     }
 
-    a { color: inherit; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    .wrap {
+    .container {
       width: min(1100px, 92%);
       margin: auto;
     }
 
-    .eyebrow {
-      color: var(--cyan);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
     header {
       padding: 22px 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
@@ -58,352 +62,485 @@
       gap: 20px;
     }
 
-    .brand {
+    .logo {
       font-weight: 900;
-      letter-spacing: .04em;
-    }
-
-    .brand span { color: var(--yellow); }
-
-    nav {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    nav a:hover { color: var(--yellow); }
-
-    .hero {
-      padding: 90px 0 70px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero:after {
-      content: "20";
-      position: absolute;
-      right: 2%;
-      top: -65px;
-      font-size: clamp(15rem, 38vw, 30rem);
-      font-weight: 900;
-      line-height: 1;
-      color: #ffffff08;
-      pointer-events: none;
-    }
-
-    h1 {
-      font-size: clamp(3.2rem, 9vw, 7.5rem);
-      line-height: .88;
-      letter-spacing: -.075em;
-      margin: 18px 0 24px;
-      max-width: 900px;
-      position: relative;
-      z-index: 1;
-    }
-
-    h1 span { color: var(--yellow); }
-
-    .hero p {
-      max-width: 600px;
-      color: var(--muted);
-      font-size: 1.12rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .tagline {
-      display: inline-block;
-      margin-top: 18px;
-      border: 1px solid var(--yellow);
+      letter-spacing: 2px;
       color: var(--yellow);
-      padding: 8px 13px;
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .12em;
-      transform: rotate(-2deg);
     }
 
-    section {
-      padding: 66px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-head {
+    .nav-links {
       display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    h2 {
-      font-size: clamp(2rem, 5vw, 3.8rem);
-      line-height: 1;
-      margin: 8px 0 0;
-      letter-spacing: -.055em;
-    }
-
-    .section-head p {
-      max-width: 390px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    /* História */
-
-    .story-intro {
-      font-size: 1.15rem;
-      color: #dce4de;
-      max-width: 800px;
-    }
-
-    .story-intro strong { color: var(--yellow); }
-
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 34px 0;
-    }
-
-    .stop {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 20px;
-      border-radius: 14px;
-      min-height: 130px;
-    }
-
-    .stop .num {
-      font-size: .72rem;
-      color: var(--cyan);
-      font-weight: 900;
-      letter-spacing: .12em;
-    }
-
-    .stop h3 {
-      margin: 12px 0 4px;
-      font-size: 1.25rem;
-    }
-
-    .stop p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .stop.current {
-      border-color: var(--yellow);
-      background: linear-gradient(145deg, #252d20, var(--panel));
-    }
-
-    .national {
-      display: flex;
-      gap: 22px;
-      align-items: center;
-      background: var(--panel2);
-      border-radius: 16px;
-      padding: 24px;
-      border-left: 4px solid var(--yellow);
-    }
-
-    .national .symbol { font-size: 2.5rem; }
-
-    .national p {
-      margin: 4px 0 0;
-      color: var(--muted);
-    }
-
-    /* Galeria */
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .photo {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .photo img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      display: block;
-      transition: transform .35s;
-    }
-
-    .photo:hover img { transform: scale(1.035); }
-
-    .photo figcaption {
-      padding: 12px 14px;
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    .photo figcaption strong {
-      color: var(--text);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    /* Estatísticas */
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .stat {
-      padding: 22px;
-      background: var(--panel);
-      border-radius: 13px;
-      border: 1px solid var(--line);
-    }
-
-    .stat b {
-      display: block;
-      color: var(--yellow);
-      font-size: 2.5rem;
-      line-height: 1;
-    }
-
-    .stat span {
+      gap: 20px;
       color: var(--muted);
       font-size: .85rem;
     }
 
-    /* Atributos */
+    .nav-links a:hover {
+      color: var(--yellow);
+    }
 
-    .attributes {
+    .hero {
+      padding: 75px 0 65px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      align-items: center;
     }
 
-    .attribute {
-      background: var(--panel);
-      padding: 16px;
-      border-radius: 10px;
+    .eyebrow {
+      display: inline-block;
+      color: var(--yellow);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
     }
 
-    .attribute div:first-child {
+    h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: .95;
+      letter-spacing: -4px;
+      font-weight: 1000;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 520px;
+      margin-top: 24px;
+      font-size: 1.05rem;
+    }
+
+    .hero-tags {
       display: flex;
-      justify-content: space-between;
-      font-weight: 700;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 25px;
     }
 
-    .bar {
-      height: 7px;
-      background: #35403a;
-      border-radius: 20px;
-      margin-top: 12px;
+    .tag {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 7px 13px;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .player-card {
+      background: linear-gradient(145deg, #293346, #171c28);
+      border: 1px solid rgba(245,213,71,.25);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      position: relative;
       overflow: hidden;
     }
 
-    .bar i {
-      display: block;
-      height: 100%;
-      background: var(--cyan);
-      border-radius: 20px;
+    .player-card::before {
+      content: "20";
+      position: absolute;
+      font-size: 15rem;
+      font-weight: 1000;
+      color: rgba(255,255,255,.035);
+      right: -10px;
+      bottom: -65px;
+      line-height: 1;
     }
 
-    /* Poster final */
+    .player-card > * {
+      position: relative;
+      z-index: 1;
+    }
 
-    .final {
-      background: linear-gradient(135deg, #252d20, #151a18);
-      border: 1px solid var(--line);
+    .player-number {
+      font-size: 8rem;
+      line-height: 1;
+      font-weight: 1000;
+      color: var(--yellow);
+    }
+
+    .player-name {
+      font-size: 1.6rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .player-club {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 5px;
+    }
+
+    .rating {
+      display: inline-block;
+      background: var(--yellow);
+      color: #171717;
+      font-weight: 1000;
+      padding: 7px 15px;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+
+    section {
+      padding: 65px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      font-weight: 1000;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 700px;
+      margin-top: 12px;
+    }
+
+    .story-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 28px;
-      text-align: center;
     }
 
-    .final img {
-      width: min(100%, 760px);
-      max-height: 520px;
-      object-fit: contain;
-      border-radius: 12px;
-      margin-top: 20px;
+    .story-box p {
+      color: #c4cad5;
+      margin-bottom: 14px;
     }
 
-    .placeholder {
-      border: 1px dashed #64716a;
-      padding: 55px 20px;
+    .story-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .club {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: .2s;
+    }
+
+    .club:hover {
+      transform: translateY(-4px);
+      border-color: var(--yellow);
+    }
+
+    .club-number {
+      color: var(--yellow);
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .club h3 {
+      font-size: 1.1rem;
+      margin-top: 7px;
+    }
+
+    .club p {
       color: var(--muted);
-      border-radius: 12px;
+      font-size: .8rem;
+      margin-top: 5px;
+    }
+
+    .current {
+      border-color: rgba(99,230,165,.5);
+    }
+
+    .current-label {
+      display: inline-block;
+      color: var(--green);
+      font-size: .65rem;
+      font-weight: 900;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    .national {
       margin-top: 20px;
+      background: linear-gradient(110deg, #18372e, #192b2b);
+      border: 1px solid rgba(99,230,165,.2);
+      padding: 22px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .flag {
+      font-size: 2.5rem;
+    }
+
+    .national p {
+      color: #b7c8c0;
+      font-size: .9rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .stat-value {
+      font-size: 2.6rem;
+      font-weight: 1000;
+      color: var(--yellow);
+      line-height: 1.1;
+    }
+
+    .stat-value.bad {
+      color: var(--red);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    .stat-note {
+      color: #737e90;
+      font-size: .7rem;
+      margin-top: 5px;
+    }
+
+    .replay {
+      background: linear-gradient(135deg, #272c3b, #171c28);
+      border: 1px solid rgba(245,213,71,.35);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .replay-top {
+      background: var(--yellow);
+      color: #151515;
+      padding: 12px 20px;
+      font-size: .75rem;
+      font-weight: 1000;
+      letter-spacing: 2px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .replay-content {
+      padding: 25px;
+    }
+
+    .replay-title {
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      font-weight: 1000;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .replay-image {
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      background: #0c0f16;
+      border-radius: 12px;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .replay-caption {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .replay-caption strong {
+      color: var(--yellow);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .gallery-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--yellow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 11px;
+      font-size: .78rem;
+      color: #c2c9d4;
+      font-weight: 700;
+    }
+
+    .final-box {
+      text-align: center;
+      background: linear-gradient(135deg, #292d3a, #171c28);
+      border: 1px solid rgba(245,213,71,.25);
+      border-radius: 22px;
+      padding: 45px 25px;
+    }
+
+    .final-box h2 {
+      color: var(--yellow);
+    }
+
+    .final-box p {
+      color: var(--muted);
+      margin-top: 15px;
     }
 
     footer {
-      padding: 35px 0;
-      color: var(--muted);
-      font-size: .8rem;
       text-align: center;
+      padding: 35px 0;
+      color: #707b8c;
+      font-size: .75rem;
+      border-top: 1px solid var(--border);
     }
-
-    /* Lightbox */
 
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: #000e;
-      z-index: 20;
+      background: rgba(0,0,0,.94);
+      z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 25px;
     }
 
-    .lightbox.open { display: flex; }
+    .lightbox.open {
+      display: flex;
+    }
 
     .lightbox img {
-      max-width: 95vw;
+      max-width: 95%;
       max-height: 90vh;
       object-fit: contain;
+      border-radius: 8px;
     }
 
-    .close {
+    .lightbox-close {
       position: absolute;
+      top: 20px;
       right: 25px;
-      top: 15px;
+      font-size: 2.5rem;
       color: white;
-      font-size: 2rem;
       cursor: pointer;
       background: none;
-      border: 0;
+      border: none;
     }
 
-    @media(max-width: 700px) {
-      nav { gap: 12px; }
-      .hero { padding: 65px 0 55px; }
-      .section-head { display: block; }
-      .section-head p { margin-top: 14px; }
-      .timeline { grid-template-columns: 1fr 1fr; }
-      .gallery { grid-template-columns: repeat(2, 1fr); }
-      .stats { grid-template-columns: 1fr 1fr; }
-      .national { align-items: flex-start; }
-    }
-
-    @media(max-width: 430px) {
-      .timeline { grid-template-columns: 1fr; }
-      .gallery { grid-template-columns: 1fr 1fr; }
-      .photo figcaption {
-        font-size: .78rem;
-        padding: 10px;
+    @media (max-width: 750px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 0;
       }
-      .attributes { grid-template-columns: 1fr; }
+
+      .player-card {
+        max-width: 420px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .clubs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-item img {
+        height: 160px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: .72rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .clubs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat {
+        padding: 16px;
+      }
+
+      .stat-value {
+        font-size: 2.1rem;
+      }
+
+      .replay-content {
+        padding: 17px;
+      }
     }
   </style>
 </head>
@@ -411,330 +548,350 @@
 <body>
 
 <header>
-  <div class="wrap nav">
-    <div class="brand">RP<span>20</span>™</div>
-    <nav>
-      <a href="#historia">A história</a>
+  <div class="container nav">
+    <div class="logo">RP20™</div>
+    <nav class="nav-links">
+      <a href="#historia">História</a>
+      <a href="#status">Status</a>
+      <a href="#momento">O Momento</a>
       <a href="#galeria">Galeria</a>
-      <a href="#atributos">Atributos</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-  <!-- INTRODUÇÃO -->
+  <div class="container">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Official Player Profile · Nº 20</div>
+        <h1>Ricardo <span>Pinto.</span></h1>
+        <p class="hero-description">
+          Uma carreira no futsal. Alguns momentos inesquecíveis.
+          Uma confiança absolutamente inabalável.
+          E um joelho que já viu melhores dias.
+        </p>
 
-  <section class="hero" style="border:0">
-    <div class="wrap">
-      <div class="eyebrow">Uma carreira. Muitas histórias. Um só número.</div>
-      <h1>RICARDO<br><span>PINTO.</span></h1>
-      <p>
-        Há jogadores que passam pelo futsal.
-        E depois há aqueles que fazem do futsal uma vida inteira.
-        Este espaço é dedicado a um deles.
-      </p>
-      <div class="tagline">SIMPLISMENTE DIFERENTE™</div>
+        <div class="hero-tags">
+          <span class="tag">ALA</span>
+          <span class="tag">Nº 20</span>
+          <span class="tag">AD SÃO MATEUS</span>
+          <span class="tag">PORTUGAL 🇵🇹</span>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <div class="eyebrow">Player card</div>
+        <div class="player-number">20</div>
+        <div class="player-name">Ricardo Pinto</div>
+        <div class="player-club">AD São Mateus</div>
+        <div class="rating">RATING: NÃO DISCUTÍVEL</div>
+      </div>
     </div>
-  </section>
-
-
-  <!-- HISTÓRIA -->
+  </div>
 
   <section id="historia">
-    <div class="wrap">
-
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Capítulo 01 / O percurso</div>
-          <h2>A história por trás<br>do número 20.</h2>
-        </div>
-
-        <p>
-          Antes dos highlights, das fotografias e das estatísticas duvidosas,
-          houve muitos anos de pavilhões, balneários, viagens e futsal.
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Player career</div>
+        <h2>Como é que chegámos aqui?</h2>
+        <p class="section-intro">
+          Antes do número 20, já havia muita história.
+          Entre pavilhões, balneários, viagens e jogos,
+          Ricardo Pinto foi construindo o seu percurso no futsal.
         </p>
       </div>
 
-      <p class="story-intro">
-        O percurso do Ricardo Pinto foi-se construindo dentro das quatro linhas,
-        passando por diferentes clubes e contextos competitivos.
-        Do trabalho diário à exigência dos grandes palcos, foi acumulando
-        experiência, momentos e histórias — daquelas que não cabem numa folha
-        de estatísticas.
-        <strong>O futsal não foi apenas uma fase: foi a vida.</strong>
-      </p>
+      <div class="story-box">
+        <p>
+          O futsal não apareceu por acaso na vida de Ricardo Pinto.
+          Foi uma parte importante do seu percurso durante muitos anos,
+          levando-o a representar diferentes clubes e a competir em
+          vários contextos.
+        </p>
+        <p>
+          Pelo caminho passou por clubes como o Freixieiro, AD Fundão,
+          SC Braga, AD Modicus e Rio Ave. Teve também a oportunidade
+          de representar Portugal ao serviço da Seleção Nacional.
+        </p>
+        <p>
+          Atualmente continua a jogar pela AD São Mateus.
+          A história continua, os jogos também e, aparentemente,
+          a confiança nunca esteve em causa.
+        </p>
+      </div>
 
-      <div class="timeline">
-
-        <article class="stop">
-          <span class="num">01 / AS RAÍZES</span>
+      <div class="clubs-grid">
+        <div class="club">
+          <div class="club-number">01 / CLUB</div>
           <h3>Freixieiro</h3>
-          <p>Um dos capítulos de um percurso construído com bola nos pés.</p>
-        </article>
+          <p>Um dos capítulos do percurso.</p>
+        </div>
 
-        <article class="stop">
-          <span class="num">02 / O CAMINHO</span>
+        <div class="club">
+          <div class="club-number">02 / CLUB</div>
           <h3>AD Fundão</h3>
-          <p>Mais um desafio e mais experiência no futsal nacional.</p>
-        </article>
+          <p>Mais uma etapa no futsal nacional.</p>
+        </div>
 
-        <article class="stop">
-          <span class="num">03 / EM DESTAQUE</span>
+        <div class="club">
+          <div class="club-number">03 / CLUB</div>
           <h3>SC Braga</h3>
-          <p>Um capítulo de grande visibilidade, nas épocas 2018/19 e 2019/20.</p>
-        </article>
+          <p>Épocas 2018/19 e 2019/20.</p>
+        </div>
 
-        <article class="stop">
-          <span class="num">04 / NOVOS DESAFIOS</span>
+        <div class="club">
+          <div class="club-number">04 / CLUB</div>
           <h3>AD Modicus</h3>
-          <p>Outro emblema na história de uma carreira feita de etapas.</p>
-        </article>
+          <p>Mais um capítulo da carreira.</p>
+        </div>
 
-        <article class="stop">
-          <span class="num">05 / MAIS UM CAPÍTULO</span>
+        <div class="club">
+          <div class="club-number">05 / CLUB</div>
           <h3>Rio Ave</h3>
-          <p>Mais uma camisola, mais um balneário, a mesma paixão pelo jogo.</p>
-        </article>
+          <p>O percurso continuou.</p>
+        </div>
 
-        <article class="stop current">
-          <span class="num">06 / A HISTÓRIA CONTINUA</span>
+        <div class="club current">
+          <div class="club-number">06 / CLUB</div>
           <h3>AD São Mateus</h3>
-          <p>O presente. Porque, pelos vistos, ainda não chegou a hora de arrumar as botas.</p>
-        </article>
-
+          <p>O capítulo atual.</p>
+          <span class="current-label">● ATUALMENTE EM CAMPO</span>
+        </div>
       </div>
 
       <div class="national">
-        <div class="symbol">🇵🇹</div>
+        <div class="flag">🇵🇹</div>
         <div>
-          <div class="eyebrow">Ao serviço de Portugal</div>
-          <strong>Também vestiu a camisola da Seleção Nacional.</strong>
+          <h3>Ao serviço de Portugal</h3>
           <p>
-            Um reconhecimento especial num percurso que ultrapassou os clubes
-            e chegou ao palco internacional.
+            Também vestiu as cores da Seleção Nacional.
+            Sim, estamos a falar do mesmo Ricardo Pinto.
           </p>
         </div>
       </div>
-
     </div>
   </section>
 
+  <section id="status">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Player attributes</div>
+        <h2>Estado do jogador</h2>
+        <p class="section-intro">
+          Avaliação técnica altamente credível.
+          Os valores foram determinados por uma equipa independente
+          de especialistas do balneário.
+        </p>
+      </div>
 
-  <!-- GALERIA -->
-
-  <section id="galeria">
-    <div class="wrap">
-
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Capítulo 02 / Provas documentais</div>
-          <h2>Momentos de<br>uma carreira.</h2>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-value">99</div>
+          <div class="stat-label">Técnica</div>
+          <div class="stat-note">Sem comentários.</div>
         </div>
 
-        <p>
-          Fotografias reais. Memórias reais.
-          Algumas poses que mereciam, no mínimo, análise da UEFA.
+        <div class="stat">
+          <div class="stat-value">100</div>
+          <div class="stat-label">Confiança</div>
+          <div class="stat-note">Mesmo depois de falhar.</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-value bad">-2</div>
+          <div class="stat-label">Joelho</div>
+          <div class="stat-note">A manutenção está pendente.</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Histórias</div>
+          <div class="stat-note">Algumas difíceis de confirmar.</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-value">97</div>
+          <div class="stat-label">Primeiro toque</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-value">98</div>
+          <div class="stat-label">Visão de jogo</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-value">99</div>
+          <div class="stat-label">Classe</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-value">404</div>
+          <div class="stat-label">Humildade</div>
+          <div class="stat-note">Erro não encontrado.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="momento">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Instant replay · Special edition</div>
+        <h2>O momento.</h2>
+        <p class="section-intro">
+          Há jogadas que ficam na memória.
+          Esta merece transmissão em horário nobre.
+        </p>
+      </div>
+
+      <div class="replay">
+        <div class="replay-top">
+          <span>INSTANT REPLAY</span>
+          <span>HISTORIC MOMENT™</span>
+        </div>
+
+        <div class="replay-content">
+          <div class="replay-title">
+            O dia em que o Ricardinho encontrou o verdadeiro Ricardinho.
+          </div>
+
+          <img
+            class="replay-image"
+            src="images/photo20.png"
+            alt="Ricardo Pinto a fazer uma cueca ao Ricardinho 10"
+            onclick="openLightbox(this.src)"
+            onerror="this.style.display='none'; document.getElementById('photo20-placeholder').style.display='block';"
+          >
+
+          <div id="photo20-placeholder" style="display:none; padding:45px 20px; text-align:center; background:#10131c; border-radius:12px; color:#9ba5b5;">
+            <div style="font-size:3rem;">📸</div>
+            <strong>O momento ainda está a ser carregado...</strong>
+            <p style="font-size:.8rem; margin-top:8px;">Adicionar images/photo20.png</p>
+          </div>
+
+          <div class="replay-caption">
+            <span><strong>Ricardo Pinto:</strong> execução de classe mundial.</span>
+            <span><strong>Panny Varela:</strong> "Uhhh! Damn!"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">The archives</div>
+        <h2>Galeria de momentos</h2>
+        <p class="section-intro">
+          Uma seleção de registos fotográficos.
+          A qualidade das fotografias é variável.
+          A confiança do protagonista, não.
         </p>
       </div>
 
       <div class="gallery" id="gallery"></div>
-
     </div>
   </section>
-
-
-  <!-- ESTATÍSTICAS -->
 
   <section>
-    <div class="wrap">
-
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Capítulo 03 / Dados oficiais*</div>
-          <h2>O fenómeno<br>em números.</h2>
-        </div>
-
+    <div class="container">
+      <div class="final-box">
+        <div class="eyebrow">End of report · Not end of career</div>
+        <h2>RICARDO PINTO EXPERIENCE</h2>
         <p>
-          *Estatísticas recolhidas diretamente de uma fonte altamente imparcial:
-          a nossa imaginação.
+          Continua em campo. Continua a jogar.
+          E continua a achar que ainda dá para fazer mais uma.
         </p>
       </div>
-
-      <div class="stats">
-        <div class="stat"><b>99</b><span>Técnica</span></div>
-        <div class="stat"><b>100</b><span>Confiança</span></div>
-        <div class="stat"><b>98</b><span>Visão de jogo</span></div>
-        <div class="stat"><b>∞</b><span>Histórias</span></div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ATRIBUTOS -->
-
-  <section id="atributos">
-    <div class="wrap">
-
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Capítulo 04 / Relatório técnico</div>
-          <h2>Ficha do<br>atleta.</h2>
-        </div>
-
-        <p>
-          Avaliação conduzida por um painel de especialistas
-          que prefere não revelar a sua identidade.
-        </p>
-      </div>
-
-      <div class="attributes">
-
-        <div class="attribute">
-          <div><span>Primeiro toque</span><span>99</span></div>
-          <div class="bar"><i style="width:99%"></i></div>
-        </div>
-
-        <div class="attribute">
-          <div><span>Remate</span><span>97</span></div>
-          <div class="bar"><i style="width:97%"></i></div>
-        </div>
-
-        <div class="attribute">
-          <div><span>Classe</span><span>100</span></div>
-          <div class="bar"><i style="width:100%"></i></div>
-        </div>
-
-        <div class="attribute">
-          <div><span>Humildade</span><span>404</span></div>
-          <div class="bar"><i style="width:100%"></i></div>
-        </div>
-
-        <div class="attribute">
-          <div><span>Confiança</span><span>∞</span></div>
-          <div class="bar"><i style="width:100%"></i></div>
-        </div>
-
-        <div class="attribute">
-          <div><span>Vontade de jogar</span><span>Sem limite</span></div>
-          <div class="bar"><i style="width:100%"></i></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- POSTER FINAL -->
-
-  <section>
-    <div class="wrap">
-
-      <div class="final">
-        <div class="eyebrow">O próximo capítulo</div>
-        <h2>THE RICARDO PINTO ERA</h2>
-
-        <p style="color:var(--muted)">
-          THE ERA CONTINUES. Ainda há jogo.
-        </p>
-
-        <img
-          id="finalImage"
-          src="images/ai-final.png"
-          alt="Poster especial Ricardo Pinto"
-          onerror="this.style.display='none';document.getElementById('finalPlaceholder').style.display='block'"
-        >
-
-        <div
-          class="placeholder"
-          id="finalPlaceholder"
-          style="display:none"
-        >
-          A imagem especial ainda está a caminho.<br>
-          <strong>O protagonista está confirmado.</strong>
-        </div>
-
-      </div>
-
     </div>
   </section>
 
 </main>
 
-
 <footer>
-  <div class="wrap">
-    Feito com respeito, memória e uma quantidade pouco razoável de confiança.
-    © RP20
+  <div class="container">
+    RP20™ · PLAYER PROFILE · Desenvolvido sem qualquer autorização da FIFA.
+    <br>
+    Todas as avaliações são altamente científicas. Ou não.
   </div>
 </footer>
 
-
-<!-- LIGHTBOX -->
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="close" aria-label="Fechar" onclick="closeLightbox()">×</button>
-  <img
-    id="lightboxImg"
-    alt="Fotografia ampliada"
-    onclick="event.stopPropagation()"
-  >
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
+  <img id="lightbox-image" src="" alt="Fotografia ampliada">
 </div>
-
 
 <script>
   const captions = [
-    ["O início de mais uma história", "Tudo começa com uma bola."],
-    ["Classe em estado puro", "Há coisas que não se treinam."],
-    ["Dia de jogo", "A concentração antes do espetáculo."],
-    ["O momento", "Guardar para a posteridade."],
-    ["Sem palavras", "A fotografia fala por si."],
-    ["Aquele toque", "Só mais uma demonstração."],
-    ["Modo competição", "Aqui não há brincadeiras. Quer dizer…"],
-    ["Memórias de balneário", "As melhores histórias ficam fora da fotografia."]
+    "A concentração antes do apito inicial.",
+    "A confiança de quem sabe o que faz.",
+    "Mais um dia normal no escritório.",
+    "Aquecimento ou sessão fotográfica?",
+    "O olhar de quem já viu tudo.",
+    "A classe não se compra.",
+    "O jogo começa na cabeça.",
+    "Quando o treinador diz para simplificar.",
+    "Aquele toque especial.",
+    "A postura de um profissional.",
+    "Não foi sorte. Foi planeado.",
+    "A preparar mais uma jogada.",
+    "O futebol é simples. Às vezes.",
+    "A confiança continua intacta.",
+    "Mais um capítulo.",
+    "O protagonista não descansa.",
+    "A arte de estar no sítio certo.",
+    "Concentração máxima.",
+    "O número 20 em ação."
   ];
 
   const gallery = document.getElementById("gallery");
 
   for (let i = 1; i <= 19; i++) {
-    const figure = document.createElement("figure");
-    figure.className = "photo";
+    const item = document.createElement("div");
+    item.className = "gallery-item";
 
-    const title = captions[(i - 1) % captions.length][0];
-    const desc = captions[(i - 1) % captions.length][1];
-
-    figure.innerHTML = `
-      <img
-        src="images/photo${i}.png"
-        alt="Ricardo Pinto — fotografia ${i}"
-        loading="lazy"
-      >
-      <figcaption>
-        <strong>${title}</strong>
-        ${desc}
-      </figcaption>
-    `;
-
-    const img = figure.querySelector("img");
-
-    img.onerror = () => figure.remove();
+    const img = document.createElement("img");
+    img.src = `images/photo${i}.png`;
+    img.alt = `Ricardo Pinto - fotografia ${i}`;
+    img.loading = "lazy";
     img.onclick = () => openLightbox(img.src);
 
-    gallery.appendChild(figure);
+    img.onerror = () => {
+      item.remove();
+    };
+
+    const caption = document.createElement("div");
+    caption.className = "gallery-caption";
+    caption.textContent = captions[i - 1];
+
+    item.appendChild(img);
+    item.appendChild(caption);
+    gallery.appendChild(item);
   }
 
   function openLightbox(src) {
-    document.getElementById("lightboxImg").src = src;
-    document.getElementById("lightbox").classList.add("open");
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("lightbox-image").src = src;
+    lightbox.classList.add("open");
   }
 
-  function closeLightbox() {
-    document.getElementById("lightbox").classList.remove("open");
+  function closeLightbox(event) {
+    if (
+      event.target.id === "lightbox" ||
+      event.target.className === "lightbox-close"
+    ) {
+      document.getElementById("lightbox").classList.remove("open");
+    }
   }
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeLightbox();
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+      document.getElementById("lightbox").classList.remove("open");
+    }
   });
 </script>
 
