@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Uma coleção de momentos visualmente questionáveis.">
+  <title>The Gallery — Uma exposição pouco convencional</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #141414;
+      --surface: #1d1d1d;
+      --text: #f3f0eb;
+      --muted: #a7a29b;
+      --line: #33312e;
+      --accent: #d7c6a5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { width: min(100% - 32px, 760px); margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: clamp(48px, 10vw, 88px) 0 42px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      margin: 0 0 17px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 8vw, 64px);
+      font-weight: 400;
+      letter-spacing: .045em;
+      line-height: 1;
+      margin: 0;
+    }
+    .intro {
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-style: italic;
+      margin: 17px 0 0;
+    }
+    .rule {
+      width: 42px;
+      height: 1px;
+      background: var(--accent);
+      margin: 28px auto 0;
+      opacity: .8;
+    }
+    main { padding-bottom: 48px; }
+    .gallery { display: grid; gap: 42px; }
+    .photo-card {
+      margin: 0;
+      animation: rise-in .7s ease both;
+    }
+    .image-wrap {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      cursor: zoom-in;
+    }
+    .image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 850px;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
+    }
+    .image-wrap:hover img { transform: scale(1.015); }
+    figcaption { padding: 15px 2px 0; }
+    .caption-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(19px, 4vw, 23px);
+      font-weight: 400;
+      margin: 0 0 6px;
+    }
+    .caption-text {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      color: #77736d;
+      font-size: 10px;
+      letter-spacing: .18em;
+      padding: 25px 0 38px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0,0,0,.94);
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      box-shadow: 0 15px 60px rgba(0,0,0,.5);
+    }
+    .lightbox button {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 8px;
+    }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (min-width: 700px) {
+      .gallery { gap: 54px; }
+      .page { width: min(100% - 56px, 760px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Uma exposição pouco convencional</p>
+      <h1>THE GALLERY</h1>
+      <p class="intro">Obras de arte. Interpretações discutíveis.</p>
+      <div class="rule"></div>
+    </header>
+
+    <main>
+      <section class="gallery" aria-label="Galeria de fotografias">
+
+        <!--
+          COMO ADICIONAR UMA FOTOGRAFIA:
+          1. Coloca o ficheiro na pasta "images".
+          2. Duplica um bloco <figure class="photo-card">...</figure>.
+          3. Altera o nome do ficheiro, o título e a descrição.
+        -->
+
+        <figure class="photo-card">
+          <div class="image-wrap">
+            <img src="images/foto1.jpg" alt="Primeira imagem da galeria" loading="lazy">
+          </div>
+          <figcaption>
+            <h2 class="caption-title">Uma entrada discreta.</h2>
+            <p class="caption-text">A discrição nunca foi o objetivo. Aparentemente.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="image-wrap">
+            <img src="images/foto2.jpg" alt="Segunda imagem da galeria" loading="lazy">
+          </div>
+          <figcaption>
+            <h2 class="caption-title">Tudo sob controlo.</h2>
+            <p class="caption-text">Não há provas disso, mas também ninguém perguntou.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="image-wrap">
+            <img src="images/foto3.jpg" alt="Terceira imagem da galeria" loading="lazy">
+          </div>
+          <figcaption>
+            <h2 class="caption-title">Um momento de reflexão.</h2>
+            <p class="caption-text">A conclusão ainda está a ser revista.</p>
+          </figcaption>
+        </figure>
+
+      </section>
+    </main>
+
+    <footer>THE GALLERY · Fim da visita (por agora)</footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button type="button" id="closeLightbox" aria-label="Fechar imagem">&times;</button>
+    <img id="lightboxImage" src="" alt="Imagem ampliada">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeButton = document.getElementById("closeLightbox");
+
+    document.querySelectorAll(".image-wrap img").forEach((image) => {
+      image.addEventListener("click", () => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        closeButton.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+      document.body.style.overflow = "";
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
