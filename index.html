@@ -1,391 +1,742 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141414">
-  <meta name="description" content="Uma coleção de momentos visualmente questionáveis.">
-  <title>Galeria de Momentos</title>
-
+  <meta name="theme-color" content="#101312">
+  <meta name="description" content="Ricardo Pinto — Simplesmente Diferente. Uma homenagem ao percurso de um jogador de futsal.">
+  <title>Ricardo Pinto — Simplesmente Diferente™</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #141414;
-      --surface: #1d1d1d;
-      --text: #f2f0eb;
-      --muted: #a6a29a;
-      --line: #33312e;
-      --accent: #d7c6a1;
+      --bg: #101312;
+      --panel: #191f1d;
+      --panel2: #202825;
+      --text: #f4f4ec;
+      --muted: #aab4ae;
+      --yellow: #e8ff55;
+      --cyan: #62e6d0;
+      --line: #303a35;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
-    .page {
-      width: min(760px, calc(100% - 32px));
-      margin: 0 auto;
-    }
+    a { color: inherit; }
 
-    header {
-      padding: 64px 0 34px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 34px;
+    .wrap {
+      width: min(1100px, 92%);
+      margin: auto;
     }
 
     .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
+      color: var(--cyan);
+      font-size: .76rem;
+      font-weight: 800;
       letter-spacing: .18em;
-      font-size: .72rem;
-      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+
+    .brand span { color: var(--yellow); }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    nav a:hover { color: var(--yellow); }
+
+    .hero {
+      padding: 90px 0 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:after {
+      content: "20";
+      position: absolute;
+      right: 2%;
+      top: -65px;
+      font-size: clamp(15rem, 38vw, 30rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff08;
+      pointer-events: none;
     }
 
     h1 {
-      margin: 12px 0 10px;
-      font-size: clamp(2.2rem, 8vw, 4.5rem);
-      line-height: .98;
+      font-size: clamp(3.2rem, 9vw, 7.5rem);
+      line-height: .88;
+      letter-spacing: -.075em;
+      margin: 18px 0 24px;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 span { color: var(--yellow); }
+
+    .hero p {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tagline {
+      display: inline-block;
+      margin-top: 18px;
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      padding: 8px 13px;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      transform: rotate(-2deg);
+    }
+
+    section {
+      padding: 66px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1;
+      margin: 8px 0 0;
       letter-spacing: -.055em;
     }
 
-    header p {
-      max-width: 520px;
+    .section-head p {
+      max-width: 390px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* História */
+
+    .story-intro {
+      font-size: 1.15rem;
+      color: #dce4de;
+      max-width: 800px;
+    }
+
+    .story-intro strong { color: var(--yellow); }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 34px 0;
+    }
+
+    .stop {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px;
+      border-radius: 14px;
+      min-height: 130px;
+    }
+
+    .stop .num {
+      font-size: .72rem;
+      color: var(--cyan);
+      font-weight: 900;
+      letter-spacing: .12em;
+    }
+
+    .stop h3 {
+      margin: 12px 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .stop p {
       margin: 0;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: .9rem;
     }
+
+    .stop.current {
+      border-color: var(--yellow);
+      background: linear-gradient(145deg, #252d20, var(--panel));
+    }
+
+    .national {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      background: var(--panel2);
+      border-radius: 16px;
+      padding: 24px;
+      border-left: 4px solid var(--yellow);
+    }
+
+    .national .symbol { font-size: 2.5rem; }
+
+    .national p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    /* Galeria */
 
     .gallery {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 34px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
 
-    .photo-card {
-      margin: 0;
-    }
-
-    .photo-button {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: var(--surface);
-      border-radius: 5px;
+    .photo {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 13px;
       overflow: hidden;
-      cursor: zoom-in;
+      cursor: pointer;
     }
 
-    .photo-button img {
-      display: block;
+    .photo img {
       width: 100%;
-      height: auto;
-      min-height: 180px;
+      aspect-ratio: 4/5;
       object-fit: cover;
-      transition: transform .35s ease, opacity .35s ease;
+      display: block;
+      transition: transform .35s;
     }
 
-    .photo-button:hover img {
-      transform: scale(1.015);
-      opacity: .92;
-    }
+    .photo:hover img { transform: scale(1.035); }
 
-    figcaption {
-      display: flex;
-      gap: 18px;
-      align-items: baseline;
-      padding: 12px 2px 0;
-    }
-
-    .number {
-      color: var(--accent);
-      font-size: .72rem;
-      letter-spacing: .1em;
-      flex: 0 0 auto;
-    }
-
-    .caption {
+    .photo figcaption {
+      padding: 12px 14px;
       color: var(--muted);
-      font-size: .92rem;
+      font-size: .88rem;
+    }
+
+    .photo figcaption strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Estatísticas */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 22px;
+      background: var(--panel);
+      border-radius: 13px;
+      border: 1px solid var(--line);
+    }
+
+    .stat b {
+      display: block;
+      color: var(--yellow);
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* Atributos */
+
+    .attributes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .attribute {
+      background: var(--panel);
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    .attribute div:first-child {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .bar {
+      height: 7px;
+      background: #35403a;
+      border-radius: 20px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--cyan);
+      border-radius: 20px;
+    }
+
+    /* Poster final */
+
+    .final {
+      background: linear-gradient(135deg, #252d20, #151a18);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .final img {
+      width: min(100%, 760px);
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .placeholder {
+      border: 1px dashed #64716a;
+      padding: 55px 20px;
+      color: var(--muted);
+      border-radius: 12px;
+      margin-top: 20px;
     }
 
     footer {
-      margin-top: 54px;
-      padding: 22px 0 40px;
-      border-top: 1px solid var(--line);
+      padding: 35px 0;
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .8rem;
+      text-align: center;
     }
+
+    /* Lightbox */
 
     .lightbox {
+      display: none;
       position: fixed;
       inset: 0;
-      z-index: 10;
-      display: none;
+      background: #000e;
+      z-index: 20;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: rgba(0,0,0,.94);
-      cursor: zoom-out;
+      padding: 25px;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .lightbox.open { display: flex; }
 
     .lightbox img {
-      max-width: 100%;
+      max-width: 95vw;
       max-height: 90vh;
       object-fit: contain;
     }
 
     .close {
       position: absolute;
-      top: 16px;
-      right: 20px;
-      border: 0;
-      background: transparent;
+      right: 25px;
+      top: 15px;
       color: white;
       font-size: 2rem;
       cursor: pointer;
-      line-height: 1;
+      background: none;
+      border: 0;
     }
 
-    @media (max-width: 520px) {
-      header {
-        padding-top: 44px;
-      }
-
-      .gallery {
-        gap: 27px;
-      }
-
-      .photo-button img {
-        min-height: 140px;
-      }
+    @media(max-width: 700px) {
+      nav { gap: 12px; }
+      .hero { padding: 65px 0 55px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 14px; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .national { align-items: flex-start; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
+    @media(max-width: 430px) {
+      .timeline { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .photo figcaption {
+        font-size: .78rem;
+        padding: 10px;
       }
+      .attributes { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body>
-  <main class="page">
 
-    <header>
-      <div class="eyebrow">Arquivo visual · 2026</div>
-      <h1>Galeria de Momentos</h1>
-      <p>Vinte fotografias. Algumas perguntas. Nenhuma explicação particularmente convincente.</p>
-    </header>
-
-    <section class="gallery" aria-label="Galeria de fotografias">
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 1">
-          <img src="images/photo1.png" alt="Fotografia 1" loading="lazy">
-        </button>
-        <figcaption><span class="number">01</span><span class="caption">O início de uma decisão que ninguém pediu.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 2">
-          <img src="images/photo2.png" alt="Fotografia 2" loading="lazy">
-        </button>
-        <figcaption><span class="number">02</span><span class="caption">Tudo sob controlo. Mais ou menos.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 3">
-          <img src="images/photo3.png" alt="Fotografia 3" loading="lazy">
-        </button>
-        <figcaption><span class="number">03</span><span class="caption">Um momento para ficar na história. Talvez não nesta.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 4">
-          <img src="images/photo4.png" alt="Fotografia 4" loading="lazy">
-        </button>
-        <figcaption><span class="number">04</span><span class="caption">A confiança era muita. A razão, nem por isso.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 5">
-          <img src="images/photo5.png" alt="Fotografia 5" loading="lazy">
-        </button>
-        <figcaption><span class="number">05</span><span class="caption">Prova documental de que estivemos aqui.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 6">
-          <img src="images/photo6.png" alt="Fotografia 6" loading="lazy">
-        </button>
-        <figcaption><span class="number">06</span><span class="caption">Não era este o plano. Mas aconteceu.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 7">
-          <img src="images/photo7.png" alt="Fotografia 7" loading="lazy">
-        </button>
-        <figcaption><span class="number">07</span><span class="caption">A elegância decidiu não comparecer.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 8">
-          <img src="images/photo8.png" alt="Fotografia 8" loading="lazy">
-        </button>
-        <figcaption><span class="number">08</span><span class="caption">Um registo raro de pura genialidade.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 9">
-          <img src="images/photo9.png" alt="Fotografia 9" loading="lazy">
-        </button>
-        <figcaption><span class="number">09</span><span class="caption">Aparentemente, isto pareceu uma boa ideia.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 10">
-          <img src="images/photo10.png" alt="Fotografia 10" loading="lazy">
-        </button>
-        <figcaption><span class="number">10</span><span class="caption">Metade talento, metade circunstância.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 11">
-          <img src="images/photo11.png" alt="Fotografia 11" loading="lazy">
-        </button>
-        <figcaption><span class="number">11</span><span class="caption">A expressão de quem sabe exatamente o que faz.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 12">
-          <img src="images/photo12.png" alt="Fotografia 12" loading="lazy">
-        </button>
-        <figcaption><span class="number">12</span><span class="caption">Sem contexto, continua a não fazer sentido.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 13">
-          <img src="images/photo13.png" alt="Fotografia 13" loading="lazy">
-        </button>
-        <figcaption><span class="number">13</span><span class="caption">Um clássico instantâneo, infelizmente.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 14">
-          <img src="images/photo14.png" alt="Fotografia 14" loading="lazy">
-        </button>
-        <figcaption><span class="number">14</span><span class="caption">A dignidade ficou para outra ocasião.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 15">
-          <img src="images/photo15.png" alt="Fotografia 15" loading="lazy">
-        </button>
-        <figcaption><span class="number">15</span><span class="caption">Não temos respostas. Só esta fotografia.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 16">
-          <img src="images/photo16.png" alt="Fotografia 16" loading="lazy">
-        </button>
-        <figcaption><span class="number">16</span><span class="caption">Aconteceu depressa demais para impedir.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 17">
-          <img src="images/photo17.png" alt="Fotografia 17" loading="lazy">
-        </button>
-        <figcaption><span class="number">17</span><span class="caption">Um nível de concentração difícil de explicar.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 18">
-          <img src="images/photo18.png" alt="Fotografia 18" loading="lazy">
-        </button>
-        <figcaption><span class="number">18</span><span class="caption">A realidade superou as expectativas. Pela negativa.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 19">
-          <img src="images/photo19.png" alt="Fotografia 19" loading="lazy">
-        </button>
-        <figcaption><span class="number">19</span><span class="caption">Daquelas memórias que não se apagam.</span></figcaption>
-      </figure>
-
-      <figure class="photo-card">
-        <button class="photo-button" type="button" aria-label="Ampliar fotografia 20">
-          <img src="images/photo20.png" alt="Fotografia 20" loading="lazy">
-        </button>
-        <figcaption><span class="number">20</span><span class="caption">Fim da exposição. Obrigado pela visita.</span></figcaption>
-      </figure>
-
-    </section>
-
-    <footer>
-      Uma coleção sem curadoria, mas com muita confiança.
-    </footer>
-
-  </main>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ampliada">
-    <button class="close" type="button" aria-label="Fechar">&times;</button>
-    <img src="" alt="Fotografia ampliada" id="lightbox-image">
+<header>
+  <div class="wrap nav">
+    <div class="brand">RP<span>20</span>™</div>
+    <nav>
+      <a href="#historia">A história</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#atributos">Atributos</a>
+    </nav>
   </div>
+</header>
 
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImage = document.getElementById('lightbox-image');
-    const closeButton = document.querySelector('.close');
+<main>
 
-    document.querySelectorAll('.photo-button img').forEach((image) => {
-      image.parentElement.addEventListener('click', () => {
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
-        lightbox.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        closeButton.focus();
-      });
-    });
+  <!-- INTRODUÇÃO -->
 
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      lightboxImage.src = '';
-      document.body.style.overflow = '';
-    }
+  <section class="hero" style="border:0">
+    <div class="wrap">
+      <div class="eyebrow">Uma carreira. Muitas histórias. Um só número.</div>
+      <h1>RICARDO<br><span>PINTO.</span></h1>
+      <p>
+        Há jogadores que passam pelo futsal.
+        E depois há aqueles que fazem do futsal uma vida inteira.
+        Este espaço é dedicado a um deles.
+      </p>
+      <div class="tagline">SIMPLISMENTE DIFERENTE™</div>
+    </div>
+  </section>
 
-    closeButton.addEventListener('click', closeLightbox);
 
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
-    });
+  <!-- HISTÓRIA -->
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeLightbox();
-      }
-    });
-  </script>
+  <section id="historia">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Capítulo 01 / O percurso</div>
+          <h2>A história por trás<br>do número 20.</h2>
+        </div>
+
+        <p>
+          Antes dos highlights, das fotografias e das estatísticas duvidosas,
+          houve muitos anos de pavilhões, balneários, viagens e futsal.
+        </p>
+      </div>
+
+      <p class="story-intro">
+        O percurso do Ricardo Pinto foi-se construindo dentro das quatro linhas,
+        passando por diferentes clubes e contextos competitivos.
+        Do trabalho diário à exigência dos grandes palcos, foi acumulando
+        experiência, momentos e histórias — daquelas que não cabem numa folha
+        de estatísticas.
+        <strong>O futsal não foi apenas uma fase: foi a vida.</strong>
+      </p>
+
+      <div class="timeline">
+
+        <article class="stop">
+          <span class="num">01 / AS RAÍZES</span>
+          <h3>Freixieiro</h3>
+          <p>Um dos capítulos de um percurso construído com bola nos pés.</p>
+        </article>
+
+        <article class="stop">
+          <span class="num">02 / O CAMINHO</span>
+          <h3>AD Fundão</h3>
+          <p>Mais um desafio e mais experiência no futsal nacional.</p>
+        </article>
+
+        <article class="stop">
+          <span class="num">03 / EM DESTAQUE</span>
+          <h3>SC Braga</h3>
+          <p>Um capítulo de grande visibilidade, nas épocas 2018/19 e 2019/20.</p>
+        </article>
+
+        <article class="stop">
+          <span class="num">04 / NOVOS DESAFIOS</span>
+          <h3>AD Modicus</h3>
+          <p>Outro emblema na história de uma carreira feita de etapas.</p>
+        </article>
+
+        <article class="stop">
+          <span class="num">05 / MAIS UM CAPÍTULO</span>
+          <h3>Rio Ave</h3>
+          <p>Mais uma camisola, mais um balneário, a mesma paixão pelo jogo.</p>
+        </article>
+
+        <article class="stop current">
+          <span class="num">06 / A HISTÓRIA CONTINUA</span>
+          <h3>AD São Mateus</h3>
+          <p>O presente. Porque, pelos vistos, ainda não chegou a hora de arrumar as botas.</p>
+        </article>
+
+      </div>
+
+      <div class="national">
+        <div class="symbol">🇵🇹</div>
+        <div>
+          <div class="eyebrow">Ao serviço de Portugal</div>
+          <strong>Também vestiu a camisola da Seleção Nacional.</strong>
+          <p>
+            Um reconhecimento especial num percurso que ultrapassou os clubes
+            e chegou ao palco internacional.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- GALERIA -->
+
+  <section id="galeria">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Capítulo 02 / Provas documentais</div>
+          <h2>Momentos de<br>uma carreira.</h2>
+        </div>
+
+        <p>
+          Fotografias reais. Memórias reais.
+          Algumas poses que mereciam, no mínimo, análise da UEFA.
+        </p>
+      </div>
+
+      <div class="gallery" id="gallery"></div>
+
+    </div>
+  </section>
+
+
+  <!-- ESTATÍSTICAS -->
+
+  <section>
+    <div class="wrap">
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Capítulo 03 / Dados oficiais*</div>
+          <h2>O fenómeno<br>em números.</h2>
+        </div>
+
+        <p>
+          *Estatísticas recolhidas diretamente de uma fonte altamente imparcial:
+          a nossa imaginação.
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>99</b><span>Técnica</span></div>
+        <div class="stat"><b>100</b><span>Confiança</span></div>
+        <div class="stat"><b>98</b><span>Visão de jogo</span></div>
+        <div class="stat"><b>∞</b><span>Histórias</span></div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ATRIBUTOS -->
+
+  <section id="atributos">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Capítulo 04 / Relatório técnico</div>
+          <h2>Ficha do<br>atleta.</h2>
+        </div>
+
+        <p>
+          Avaliação conduzida por um painel de especialistas
+          que prefere não revelar a sua identidade.
+        </p>
+      </div>
+
+      <div class="attributes">
+
+        <div class="attribute">
+          <div><span>Primeiro toque</span><span>99</span></div>
+          <div class="bar"><i style="width:99%"></i></div>
+        </div>
+
+        <div class="attribute">
+          <div><span>Remate</span><span>97</span></div>
+          <div class="bar"><i style="width:97%"></i></div>
+        </div>
+
+        <div class="attribute">
+          <div><span>Classe</span><span>100</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+
+        <div class="attribute">
+          <div><span>Humildade</span><span>404</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+
+        <div class="attribute">
+          <div><span>Confiança</span><span>∞</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+
+        <div class="attribute">
+          <div><span>Vontade de jogar</span><span>Sem limite</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- POSTER FINAL -->
+
+  <section>
+    <div class="wrap">
+
+      <div class="final">
+        <div class="eyebrow">O próximo capítulo</div>
+        <h2>THE RICARDO PINTO ERA</h2>
+
+        <p style="color:var(--muted)">
+          THE ERA CONTINUES. Ainda há jogo.
+        </p>
+
+        <img
+          id="finalImage"
+          src="images/ai-final.png"
+          alt="Poster especial Ricardo Pinto"
+          onerror="this.style.display='none';document.getElementById('finalPlaceholder').style.display='block'"
+        >
+
+        <div
+          class="placeholder"
+          id="finalPlaceholder"
+          style="display:none"
+        >
+          A imagem especial ainda está a caminho.<br>
+          <strong>O protagonista está confirmado.</strong>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="wrap">
+    Feito com respeito, memória e uma quantidade pouco razoável de confiança.
+    © RP20
+  </div>
+</footer>
+
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="close" aria-label="Fechar" onclick="closeLightbox()">×</button>
+  <img
+    id="lightboxImg"
+    alt="Fotografia ampliada"
+    onclick="event.stopPropagation()"
+  >
+</div>
+
+
+<script>
+  const captions = [
+    ["O início de mais uma história", "Tudo começa com uma bola."],
+    ["Classe em estado puro", "Há coisas que não se treinam."],
+    ["Dia de jogo", "A concentração antes do espetáculo."],
+    ["O momento", "Guardar para a posteridade."],
+    ["Sem palavras", "A fotografia fala por si."],
+    ["Aquele toque", "Só mais uma demonstração."],
+    ["Modo competição", "Aqui não há brincadeiras. Quer dizer…"],
+    ["Memórias de balneário", "As melhores histórias ficam fora da fotografia."]
+  ];
+
+  const gallery = document.getElementById("gallery");
+
+  for (let i = 1; i <= 19; i++) {
+    const figure = document.createElement("figure");
+    figure.className = "photo";
+
+    const title = captions[(i - 1) % captions.length][0];
+    const desc = captions[(i - 1) % captions.length][1];
+
+    figure.innerHTML = `
+      <img
+        src="images/photo${i}.png"
+        alt="Ricardo Pinto — fotografia ${i}"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>${title}</strong>
+        ${desc}
+      </figcaption>
+    `;
+
+    const img = figure.querySelector("img");
+
+    img.onerror = () => figure.remove();
+    img.onclick = () => openLightbox(img.src);
+
+    gallery.appendChild(figure);
+  }
+
+  function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLightbox();
+  });
+</script>
+
 </body>
 </html>
