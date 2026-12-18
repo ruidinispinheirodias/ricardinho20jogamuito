@@ -5,104 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
   <meta name="description" content="Uma coleção de momentos visualmente questionáveis.">
-  <title>The Gallery — Uma exposição pouco convencional</title>
+  <title>Galeria de Momentos</title>
+
   <style>
     :root {
       color-scheme: dark;
-      --background: #141414;
+      --bg: #141414;
       --surface: #1d1d1d;
-      --text: #f3f0eb;
-      --muted: #a7a29b;
+      --text: #f2f0eb;
+      --muted: #a6a29a;
       --line: #33312e;
-      --accent: #d7c6a5;
+      --accent: #d7c6a1;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      background: var(--background);
+      background: var(--bg);
       color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
     }
-    .page { width: min(100% - 32px, 760px); margin: 0 auto; }
+
+    .page {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
     header {
-      text-align: center;
-      padding: clamp(48px, 10vw, 88px) 0 42px;
+      padding: 64px 0 34px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 34px;
     }
+
     .eyebrow {
       color: var(--accent);
-      font-size: 10px;
-      letter-spacing: .28em;
       text-transform: uppercase;
-      margin: 0 0 17px;
+      letter-spacing: .18em;
+      font-size: .72rem;
+      font-weight: 700;
     }
+
     h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(38px, 8vw, 64px);
-      font-weight: 400;
-      letter-spacing: .045em;
-      line-height: 1;
+      margin: 12px 0 10px;
+      font-size: clamp(2.2rem, 8vw, 4.5rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    header p {
+      max-width: 520px;
       margin: 0;
-    }
-    .intro {
       color: var(--muted);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
-      font-style: italic;
-      margin: 17px 0 0;
+      font-size: 1rem;
     }
-    .rule {
-      width: 42px;
-      height: 1px;
-      background: var(--accent);
-      margin: 28px auto 0;
-      opacity: .8;
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
     }
-    main { padding-bottom: 48px; }
-    .gallery { display: grid; gap: 42px; }
+
     .photo-card {
       margin: 0;
-      animation: rise-in .7s ease both;
     }
-    .image-wrap {
-      overflow: hidden;
+
+    .photo-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 3px;
+      border-radius: 5px;
+      overflow: hidden;
       cursor: zoom-in;
     }
-    .image-wrap img {
+
+    .photo-button img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 850px;
+      min-height: 180px;
       object-fit: cover;
-      transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
+      transition: transform .35s ease, opacity .35s ease;
     }
-    .image-wrap:hover img { transform: scale(1.015); }
-    figcaption { padding: 15px 2px 0; }
-    .caption-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(19px, 4vw, 23px);
-      font-weight: 400;
-      margin: 0 0 6px;
+
+    .photo-button:hover img {
+      transform: scale(1.015);
+      opacity: .92;
     }
-    .caption-text {
+
+    figcaption {
+      display: flex;
+      gap: 18px;
+      align-items: baseline;
+      padding: 12px 2px 0;
+    }
+
+    .number {
+      color: var(--accent);
+      font-size: .72rem;
+      letter-spacing: .1em;
+      flex: 0 0 auto;
+    }
+
+    .caption {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-      margin: 0;
+      font-size: .92rem;
     }
+
     footer {
+      margin-top: 54px;
+      padding: 22px 0 40px;
       border-top: 1px solid var(--line);
-      color: #77736d;
-      font-size: 10px;
-      letter-spacing: .18em;
-      padding: 25px 0 38px;
-      text-align: center;
-      text-transform: uppercase;
+      color: var(--muted);
+      font-size: .78rem;
     }
+
     .lightbox {
       position: fixed;
       inset: 0;
@@ -114,129 +140,251 @@
       background: rgba(0,0,0,.94);
       cursor: zoom-out;
     }
-    .lightbox.open { display: flex; }
+
+    .lightbox.open {
+      display: flex;
+    }
+
     .lightbox img {
       max-width: 100%;
       max-height: 90vh;
       object-fit: contain;
-      box-shadow: 0 15px 60px rgba(0,0,0,.5);
     }
-    .lightbox button {
+
+    .close {
       position: absolute;
       top: 16px;
       right: 20px;
       border: 0;
       background: transparent;
       color: white;
-      font-size: 34px;
-      line-height: 1;
+      font-size: 2rem;
       cursor: pointer;
-      padding: 8px;
+      line-height: 1;
     }
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 520px) {
+      header {
+        padding-top: 44px;
+      }
+
+      .gallery {
+        gap: 27px;
+      }
+
+      .photo-button img {
+        min-height: 140px;
+      }
     }
-    @media (min-width: 700px) {
-      .gallery { gap: 54px; }
-      .page { width: min(100% - 56px, 760px); }
-    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
+
 <body>
-  <div class="page">
+  <main class="page">
+
     <header>
-      <p class="eyebrow">Uma exposição pouco convencional</p>
-      <h1>THE GALLERY</h1>
-      <p class="intro">Obras de arte. Interpretações discutíveis.</p>
-      <div class="rule"></div>
+      <div class="eyebrow">Arquivo visual · 2026</div>
+      <h1>Galeria de Momentos</h1>
+      <p>Vinte fotografias. Algumas perguntas. Nenhuma explicação particularmente convincente.</p>
     </header>
 
-    <main>
-      <section class="gallery" aria-label="Galeria de fotografias">
+    <section class="gallery" aria-label="Galeria de fotografias">
 
-        <!--
-          COMO ADICIONAR UMA FOTOGRAFIA:
-          1. Coloca o ficheiro na pasta "images".
-          2. Duplica um bloco <figure class="photo-card">...</figure>.
-          3. Altera o nome do ficheiro, o título e a descrição.
-        -->
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 1">
+          <img src="images/photo1.png" alt="Fotografia 1" loading="lazy">
+        </button>
+        <figcaption><span class="number">01</span><span class="caption">O início de uma decisão que ninguém pediu.</span></figcaption>
+      </figure>
 
-        <figure class="photo-card">
-          <div class="image-wrap">
-            <img src="images/foto1.jpg" alt="Primeira imagem da galeria" loading="lazy">
-          </div>
-          <figcaption>
-            <h2 class="caption-title">Uma entrada discreta.</h2>
-            <p class="caption-text">A discrição nunca foi o objetivo. Aparentemente.</p>
-          </figcaption>
-        </figure>
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 2">
+          <img src="images/photo2.png" alt="Fotografia 2" loading="lazy">
+        </button>
+        <figcaption><span class="number">02</span><span class="caption">Tudo sob controlo. Mais ou menos.</span></figcaption>
+      </figure>
 
-        <figure class="photo-card">
-          <div class="image-wrap">
-            <img src="images/foto2.jpg" alt="Segunda imagem da galeria" loading="lazy">
-          </div>
-          <figcaption>
-            <h2 class="caption-title">Tudo sob controlo.</h2>
-            <p class="caption-text">Não há provas disso, mas também ninguém perguntou.</p>
-          </figcaption>
-        </figure>
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 3">
+          <img src="images/photo3.png" alt="Fotografia 3" loading="lazy">
+        </button>
+        <figcaption><span class="number">03</span><span class="caption">Um momento para ficar na história. Talvez não nesta.</span></figcaption>
+      </figure>
 
-        <figure class="photo-card">
-          <div class="image-wrap">
-            <img src="images/foto3.jpg" alt="Terceira imagem da galeria" loading="lazy">
-          </div>
-          <figcaption>
-            <h2 class="caption-title">Um momento de reflexão.</h2>
-            <p class="caption-text">A conclusão ainda está a ser revista.</p>
-          </figcaption>
-        </figure>
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 4">
+          <img src="images/photo4.png" alt="Fotografia 4" loading="lazy">
+        </button>
+        <figcaption><span class="number">04</span><span class="caption">A confiança era muita. A razão, nem por isso.</span></figcaption>
+      </figure>
 
-      </section>
-    </main>
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 5">
+          <img src="images/photo5.png" alt="Fotografia 5" loading="lazy">
+        </button>
+        <figcaption><span class="number">05</span><span class="caption">Prova documental de que estivemos aqui.</span></figcaption>
+      </figure>
 
-    <footer>THE GALLERY · Fim da visita (por agora)</footer>
-  </div>
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 6">
+          <img src="images/photo6.png" alt="Fotografia 6" loading="lazy">
+        </button>
+        <figcaption><span class="number">06</span><span class="caption">Não era este o plano. Mas aconteceu.</span></figcaption>
+      </figure>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-    <button type="button" id="closeLightbox" aria-label="Fechar imagem">&times;</button>
-    <img id="lightboxImage" src="" alt="Imagem ampliada">
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 7">
+          <img src="images/photo7.png" alt="Fotografia 7" loading="lazy">
+        </button>
+        <figcaption><span class="number">07</span><span class="caption">A elegância decidiu não comparecer.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 8">
+          <img src="images/photo8.png" alt="Fotografia 8" loading="lazy">
+        </button>
+        <figcaption><span class="number">08</span><span class="caption">Um registo raro de pura genialidade.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 9">
+          <img src="images/photo9.png" alt="Fotografia 9" loading="lazy">
+        </button>
+        <figcaption><span class="number">09</span><span class="caption">Aparentemente, isto pareceu uma boa ideia.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 10">
+          <img src="images/photo10.png" alt="Fotografia 10" loading="lazy">
+        </button>
+        <figcaption><span class="number">10</span><span class="caption">Metade talento, metade circunstância.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 11">
+          <img src="images/photo11.png" alt="Fotografia 11" loading="lazy">
+        </button>
+        <figcaption><span class="number">11</span><span class="caption">A expressão de quem sabe exatamente o que faz.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 12">
+          <img src="images/photo12.png" alt="Fotografia 12" loading="lazy">
+        </button>
+        <figcaption><span class="number">12</span><span class="caption">Sem contexto, continua a não fazer sentido.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 13">
+          <img src="images/photo13.png" alt="Fotografia 13" loading="lazy">
+        </button>
+        <figcaption><span class="number">13</span><span class="caption">Um clássico instantâneo, infelizmente.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 14">
+          <img src="images/photo14.png" alt="Fotografia 14" loading="lazy">
+        </button>
+        <figcaption><span class="number">14</span><span class="caption">A dignidade ficou para outra ocasião.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 15">
+          <img src="images/photo15.png" alt="Fotografia 15" loading="lazy">
+        </button>
+        <figcaption><span class="number">15</span><span class="caption">Não temos respostas. Só esta fotografia.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 16">
+          <img src="images/photo16.png" alt="Fotografia 16" loading="lazy">
+        </button>
+        <figcaption><span class="number">16</span><span class="caption">Aconteceu depressa demais para impedir.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 17">
+          <img src="images/photo17.png" alt="Fotografia 17" loading="lazy">
+        </button>
+        <figcaption><span class="number">17</span><span class="caption">Um nível de concentração difícil de explicar.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 18">
+          <img src="images/photo18.png" alt="Fotografia 18" loading="lazy">
+        </button>
+        <figcaption><span class="number">18</span><span class="caption">A realidade superou as expectativas. Pela negativa.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 19">
+          <img src="images/photo19.png" alt="Fotografia 19" loading="lazy">
+        </button>
+        <figcaption><span class="number">19</span><span class="caption">Daquelas memórias que não se apagam.</span></figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <button class="photo-button" type="button" aria-label="Ampliar fotografia 20">
+          <img src="images/photo20.png" alt="Fotografia 20" loading="lazy">
+        </button>
+        <figcaption><span class="number">20</span><span class="caption">Fim da exposição. Obrigado pela visita.</span></figcaption>
+      </figure>
+
+    </section>
+
+    <footer>
+      Uma coleção sem curadoria, mas com muita confiança.
+    </footer>
+
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ampliada">
+    <button class="close" type="button" aria-label="Fechar">&times;</button>
+    <img src="" alt="Fotografia ampliada" id="lightbox-image">
   </div>
 
   <script>
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightboxImage");
-    const closeButton = document.getElementById("closeLightbox");
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const closeButton = document.querySelector('.close');
 
-    document.querySelectorAll(".image-wrap img").forEach((image) => {
-      image.addEventListener("click", () => {
+    document.querySelectorAll('.photo-button img').forEach((image) => {
+      image.parentElement.addEventListener('click', () => {
         lightboxImage.src = image.src;
         lightboxImage.alt = image.alt;
-        lightbox.classList.add("open");
-        document.body.style.overflow = "hidden";
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
         closeButton.focus();
       });
     });
 
     function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightboxImage.src = "";
-      document.body.style.overflow = "";
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
     }
 
-    closeButton.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) closeLightbox();
+    closeButton.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeLightbox();
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeLightbox();
+      }
     });
   </script>
 </body>
