@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
-  <meta name="description" content="Ricardinho 20 — perfil oficial não autorizado.">
+  <meta name="description" content="Ricardinho 20 — perfil especial de Ricardo Pinto.">
   <title>RICARDINHO 20 | Player Profile</title>
 
   <style>
@@ -26,9 +26,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background:
@@ -40,10 +38,7 @@
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .container {
       width: min(1120px, 92%);
@@ -73,9 +68,7 @@
       font-size: 19px;
     }
 
-    .logo span {
-      color: var(--yellow);
-    }
+    .logo span { color: var(--yellow); }
 
     nav {
       display: flex;
@@ -86,9 +79,7 @@
       color: var(--muted);
     }
 
-    nav a:hover {
-      color: var(--yellow);
-    }
+    nav a:hover { color: var(--yellow); }
 
     .hero {
       padding: 85px 0 75px;
@@ -115,9 +106,7 @@
       font-weight: 1000;
     }
 
-    h1 span {
-      color: var(--yellow);
-    }
+    h1 span { color: var(--yellow); }
 
     .hero p {
       max-width: 610px;
@@ -168,22 +157,32 @@
       display: inline-block;
       margin-top: 20px;
       padding: 7px 12px;
-      background: rgba(82,224,207,.12);
-      color: var(--cyan);
+      background: rgba(245,213,71,.13);
+      color: var(--yellow);
       border-radius: 7px;
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 1px;
     }
 
+    .player-details {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+      color: #c1c5ca;
+    }
+
+    .player-details strong { color: var(--white); }
+
     section {
       padding: 65px 0;
       border-top: 1px solid var(--border);
     }
 
-    .section-heading {
-      margin-bottom: 30px;
-    }
+    .section-heading { margin-bottom: 30px; }
 
     .section-heading small {
       color: var(--cyan);
@@ -205,39 +204,107 @@
       padding: 30px;
       border-radius: 18px;
       color: #c4c8cc;
-      font-size: 16px;
+      font-size: 15px;
     }
 
-    .story p + p {
-      margin-top: 17px;
+    .story p + p { margin-top: 17px; }
+
+    .career-intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 22px;
+      max-width: 850px;
     }
 
-    .clubs {
+    .career-list {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 25px;
+      gap: 13px;
     }
 
-    .club {
-      background: var(--panel-light);
-      padding: 18px;
-      border-radius: 12px;
+    .career-item {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      background: var(--panel);
       border: 1px solid var(--border);
-      font-weight: 900;
+      border-radius: 13px;
+      padding: 20px;
     }
 
-    .club small {
+    .career-club {
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .career-years {
       display: block;
       color: var(--muted);
       font-size: 11px;
-      font-weight: 600;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    .club.current {
-      border-color: rgba(245,213,71,.5);
-      background: rgba(245,213,71,.07);
+    .career-description {
+      color: #c4c8cc;
+      font-size: 13px;
+    }
+
+    .career-numbers {
+      text-align: right;
+      white-space: nowrap;
+      color: var(--yellow);
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .career-numbers small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .career-item.current {
+      border-color: rgba(245,213,71,.45);
+      background: rgba(245,213,71,.055);
+    }
+
+    .career-item.current .career-club { color: var(--yellow); }
+
+    .career-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .career-summary-card {
+      background: var(--panel-light);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 13px;
+    }
+
+    .career-summary-card strong {
+      display: block;
+      color: var(--yellow);
+      font-size: 29px;
+      line-height: 1.2;
+    }
+
+    .career-summary-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .stats-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 15px;
     }
 
     .national-team {
@@ -248,9 +315,7 @@
       border-radius: 8px;
     }
 
-    .national-team strong {
-      color: var(--cyan);
-    }
+    .national-team strong { color: var(--cyan); }
 
     .national-team p {
       color: var(--muted);
@@ -293,13 +358,8 @@
       margin-top: 4px;
     }
 
-    .stat.special .value {
-      color: var(--cyan);
-    }
-
-    .stat.warning .value {
-      color: #ff7777;
-    }
+    .stat.special .value { color: var(--cyan); }
+    .stat.warning .value { color: #ff7777; }
 
     .gallery {
       display: grid;
@@ -396,9 +456,7 @@
       padding: 20px;
     }
 
-    .lightbox.active {
-      display: flex;
-    }
+    .lightbox.active { display: flex; }
 
     .lightbox img {
       max-width: 95%;
@@ -424,21 +482,18 @@
         padding-top: 55px;
       }
 
-      .player-card {
-        max-width: 420px;
+      .player-card { max-width: 420px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+      nav { gap: 12px; font-size: 10px; }
+
+      .career-item {
+        grid-template-columns: 140px 1fr;
       }
 
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .gallery {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      nav {
-        gap: 12px;
-        font-size: 10px;
+      .career-numbers {
+        grid-column: 2;
+        text-align: left;
       }
     }
 
@@ -455,20 +510,21 @@
         justify-content: center;
       }
 
-      .clubs {
-        grid-template-columns: repeat(2, 1fr);
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .story { padding: 21px; }
+      section { padding: 48px 0; }
+
+      .career-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
 
-      .gallery {
-        grid-template-columns: repeat(2, 1fr);
+      .career-numbers {
+        grid-column: auto;
       }
 
-      .story {
-        padding: 21px;
-      }
-
-      section {
-        padding: 48px 0;
+      .career-summary {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -495,60 +551,231 @@
       <div class="eyebrow">Player profile · Edição especial</div>
       <h1>Ricardo<br><span>Pinto.</span></h1>
       <p>
-        Um jogador que dispensa apresentações. Experiência, qualidade,
-        humildade e uma capacidade especial para deixar marca dentro
-        e fora de campo.
+        Um percurso construído ao longo de várias épocas no futsal português.
+        Experiência, qualidade e uma carreira marcada pela passagem por
+        diferentes clubes e pela representação da Seleção Nacional.
       </p>
     </div>
 
     <div class="player-card">
       <div class="player-number">20</div>
       <h2>RICARDINHO</h2>
-      <p>AD São Mateus · Ala</p>
-      <div class="player-tag">CLASSIFICAÇÃO: SEGREDO</div>
+      <p>ADC S. Mateus · Ala</p>
+      <div class="player-tag">CLASSIFICAÇÃO: LENDÁRIA</div>
+
+      <div class="player-details">
+        <div><strong>Clube atual:</strong> ADC S. Mateus</div>
+        <div><strong>Posição:</strong> Ala</div>
+        <div><strong>Pé preferencial:</strong> Direito</div>
+        <div><strong>Estado:</strong> Em atividade</div>
+      </div>
     </div>
   </div>
 
   <section id="historia">
     <div class="container">
       <div class="section-heading">
-        <small>Capítulo 01 · O percurso</small>
-        <h2>O caminho até ao número 20</h2>
+        <small>Capítulo 01 · Percurso desportivo</small>
+        <h2>Uma carreira no futsal português</h2>
       </div>
 
       <div class="story">
         <p>
-          Ricardo Pinto construiu o seu percurso desportivo no futsal
-          português, representando vários clubes ao longo da carreira.
-          Passou pelo Freixieiro e pela AD Fundão, antes de representar
-          o SC Braga nas épocas de 2018/19 e 2019/20.
+          Ricardo Pinto construiu um percurso prolongado no futsal nacional,
+          passando por vários emblemas e competindo em diferentes patamares
+          da modalidade. Desde os primeiros anos no Freixieiro até à atual
+          passagem pela ADC S. Mateus, foi acumulando experiência em
+          diferentes contextos competitivos.
         </p>
 
         <p>
-          Seguiram-se passagens pela AD Modicus e pelo Rio Ave.
-          Durante este percurso, teve também a oportunidade de vestir
-          a camisola da Seleção Nacional.
+          Ao longo da carreira representou clubes como a AD Fundão,
+          SC Braga, AD Modicus e Rio Ave, tendo também vestido a camisola
+          da Seleção Nacional. A passagem por equipas de diferentes
+          realidades competitivas demonstra a continuidade do seu percurso
+          na modalidade.
         </p>
 
         <p>
-          Atualmente representa a AD São Mateus, onde continua a competir.
-          O número 20 mantém-se em atividade — embora alguns componentes
-          já peçam uma revisão.
+          Os registos estatísticos disponíveis permitem acompanhar várias
+          etapas da carreira, com destaque para as passagens pela AD Modicus
+          e pelo SC Braga. Atualmente, continua em atividade ao serviço
+          da ADC S. Mateus.
         </p>
       </div>
 
-      <div class="clubs">
-        <div class="club">Freixieiro<small>Uma das primeiras etapas</small></div>
-        <div class="club">AD Fundão<small>Mais um capítulo</small></div>
-        <div class="club">SC Braga<small>2018/19 · 2019/20</small></div>
-        <div class="club">AD Modicus<small>Mais experiência</small></div>
-        <div class="club">Rio Ave<small>Outro desafio</small></div>
-        <div class="club current">AD São Mateus<small>Clube atual · Em atividade</small></div>
+      <div style="margin-top:35px;">
+        <div class="section-heading">
+          <small>Histórico de clubes</small>
+          <h2>O percurso por etapas</h2>
+        </div>
+
+        <p class="career-intro">
+          Registos estatísticos disponíveis por clube e época.
+          Os números apresentados correspondem aos dados consultados
+          nas bases estatísticas e não devem ser interpretados como
+          um total definitivo de toda a carreira.
+        </p>
+
+        <div class="career-list">
+
+          <div class="career-item">
+            <div class="career-club">
+              Freixieiro
+              <span class="career-years">Formação e início de carreira</span>
+            </div>
+            <div class="career-description">
+              Clube onde iniciou o seu percurso no futsal, passando pelos
+              escalões de formação e dando os primeiros passos na modalidade.
+            </div>
+            <div class="career-numbers">
+              Formação
+              <small>Início de percurso</small>
+            </div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-club">
+              AD Modicus
+              <span class="career-years">2013/14 – 2016/17</span>
+            </div>
+            <div class="career-description">
+              Primeira passagem pelo clube, com presença regular na equipa.
+              A época 2016/17 destacou-se pelo registo de 22 golos em 33 jogos.
+            </div>
+            <div class="career-numbers">
+              106 J · 37 G
+              <small>Jogos · Golos</small>
+            </div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-club">
+              AD Fundão
+              <span class="career-years">2017/18</span>
+            </div>
+            <div class="career-description">
+              Uma época ao serviço da equipa beirã, com participação
+              em 28 encontros e nove golos apontados.
+            </div>
+            <div class="career-numbers">
+              28 J · 9 G
+              <small>Jogos · Golos</small>
+            </div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-club">
+              SC Braga
+              <span class="career-years">2018/19 – 2019/20</span>
+            </div>
+            <div class="career-description">
+              Duas épocas ao serviço do clube minhoto, com participação
+              na Liga Placard. Somou 43 jogos e 11 golos nos registos
+              estatísticos consultados.
+            </div>
+            <div class="career-numbers">
+              43 J · 11 G
+              <small>Jogos · Golos</small>
+            </div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-club">
+              AD Modicus
+              <span class="career-years">2020/21 – 2023/24</span>
+            </div>
+            <div class="career-description">
+              Segunda passagem pelo emblema, prolongando a ligação ao clube
+              durante várias épocas. Nos registos disponíveis, contabilizou
+              102 jogos e 24 golos.
+            </div>
+            <div class="career-numbers">
+              102 J · 24 G
+              <small>Jogos · Golos</small>
+            </div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-club">
+              Rio Ave
+              <span class="career-years">2024/25</span>
+            </div>
+            <div class="career-description">
+              Representou o Rio Ave na época 2024/25, somando 25 jogos
+              e nove golos. A equipa participou no percurso de apuramento
+              de campeão da II Divisão.
+            </div>
+            <div class="career-numbers">
+              25 J · 9 G
+              <small>Jogos · Golos</small>
+            </div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-club">
+              AD Jorge Antunes / Rio Ave
+              <span class="career-years">2025/26</span>
+            </div>
+            <div class="career-description">
+              Os registos da época apresentam participações distribuídas
+              pelas duas equipas, num total indicado de 20 jogos e 10 golos.
+            </div>
+            <div class="career-numbers">
+              20 J · 10 G
+              <small>Jogos · Golos</small>
+            </div>
+          </div>
+
+          <div class="career-item current">
+            <div class="career-club">
+              ADC S. Mateus
+              <span class="career-years">2026/27 · Clube atual</span>
+            </div>
+            <div class="career-description">
+              O capítulo atual da carreira. Continua a competir ao serviço
+              da ADC S. Mateus, mantendo-se ligado à modalidade.
+            </div>
+            <div class="career-numbers">
+              8 J · 2 G
+              <small>Registo disponível</small>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="career-summary">
+          <div class="career-summary-card">
+            <strong>332</strong>
+            <span>Jogos nos registos discriminados</span>
+          </div>
+
+          <div class="career-summary-card">
+            <strong>102</strong>
+            <span>Golos nos registos discriminados</span>
+          </div>
+
+          <div class="career-summary-card">
+            <strong>8</strong>
+            <span>Internacionalizações A registadas</span>
+          </div>
+        </div>
+
+        <p class="stats-note">
+          Nota estatística: os totais de jogos e golos correspondem à soma
+          das épocas e clubes discriminados nesta página. Não incluem
+          eventuais registos não disponíveis, nomeadamente os primeiros
+          anos no Freixieiro. Os dados da época em curso podem sofrer alterações.
+        </p>
       </div>
 
       <div class="national-team">
         <strong>🇵🇹 SELEÇÃO NACIONAL</strong>
-        <p>Também teve a oportunidade de representar Portugal. Nada mau para o currículo do número 20.</p>
+        <p>
+          O percurso inclui também a representação da Seleção Nacional,
+          com oito internacionalizações A indicadas no registo consultado
+          do ZeroZero.
+        </p>
       </div>
     </div>
   </section>
@@ -561,6 +788,7 @@
       </div>
 
       <div class="stats">
+
         <div class="stat">
           <div class="value">99</div>
           <div class="name">Técnica</div>
@@ -638,6 +866,7 @@
           <div class="name">Discrição ambiental</div>
           <div class="note">Deixa marca por onde passa. Nem sempre se vê, mas nota-se.</div>
         </div>
+
       </div>
     </div>
   </section>
