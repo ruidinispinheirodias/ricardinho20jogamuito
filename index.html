@@ -135,27 +135,6 @@
       line-height: 1;
     }
 
-    .profile-photo {
-      width: 100%;
-      max-width: 190px;
-      height: 190px;
-      margin: 0 auto 18px;
-      border: 3px solid rgba(245,213,71,.75);
-      border-radius: 16px;
-      overflow: hidden;
-      background: #101113;
-      position: relative;
-      z-index: 1;
-      box-shadow: 0 10px 28px rgba(0,0,0,.35);
-    }
-
-    .profile-photo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
     .player-number {
       font-size: 100px;
       line-height: 1;
@@ -344,6 +323,31 @@
       margin-top: 5px;
     }
 
+    /* Atributos */
+
+    .attribute-group + .attribute-group {
+      margin-top: 42px;
+    }
+
+    .attribute-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .attribute-heading h3 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+
+    .attribute-heading span {
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -358,6 +362,14 @@
       min-height: 125px;
     }
 
+    .stat .name {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
+    }
+
     .stat .value {
       font-size: 38px;
       line-height: 1.1;
@@ -365,23 +377,49 @@
       color: var(--yellow);
     }
 
-    .stat .name {
-      font-size: 12px;
-      text-transform: uppercase;
-      font-weight: 900;
-      margin-top: 9px;
-      letter-spacing: .5px;
-    }
-
     .stat .note {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 7px;
     }
 
     .stat.special .value { color: var(--cyan); }
     .stat.warning .value { color: #ff7777; }
 
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .photo {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .photo:hover {
+      transform: translateY(-4px);
+      border-color: var(--yellow);
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: #25282c;
+    }
+
+    .photo-caption {
+      padding: 11px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
 
     .final-moment {
       background: linear-gradient(145deg, #24282d, #17191c);
@@ -471,6 +509,7 @@
 
       .player-card { max-width: 420px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
       nav { gap: 12px; font-size: 10px; }
 
       .career-item {
@@ -496,6 +535,7 @@
         justify-content: center;
       }
 
+      .gallery { grid-template-columns: repeat(2, 1fr); }
       .story { padding: 21px; }
       section { padding: 48px 0; }
 
@@ -536,6 +576,7 @@
     <nav>
       <a href="#historia">Percurso</a>
       <a href="#estado">Atributos</a>
+      <a href="#galeria">Arquivo</a>
       <a href="#momento">O momento</a>
     </nav>
   </div>
@@ -548,16 +589,13 @@
       <div class="eyebrow">Perfil de Jogador · Edição especial</div>
       <h1>Ricardo<br><span>Pinto</span></h1>
       <p>
-        Um percurso pautado pela qualidade, dedicação e resiliência, 
-        construído ao longo de várias épocas em diferentes clubes do futsal português, 
+        Um percurso pautado pela qualidade, dedicação e resiliência,
+        construído ao longo de várias épocas em diferentes clubes do futsal português,
         tendo também marcado presença na Seleção Nacional.
       </p>
     </div>
 
     <div class="player-card">
-      <div class="profile-photo">
-        <img src="images/perfil.png" alt="Fotografia de perfil de Ricardo Pinto" onerror="this.parentElement.style.display='none';">
-      </div>
       <div class="player-number">20</div>
       <h2>RICARDINHO</h2>
       <div class="player-tag">CLASSIFICAÇÃO: ULTRA LENDÁRIA</div>
@@ -698,8 +736,8 @@
               do ADC S. Mateus.
             </div>
             <div class="career-numbers">
-              8 J · 2 G
-              <small>Jogos(por agora) · Golos(por agora)</small>
+              8 J (por agora) · 2 G (por agora)
+              <small>Jogos · Golos </small>
             </div>
           </div>
         </div>
@@ -722,7 +760,7 @@
         </div>
 
         <p class="stats-note">
-          Nota: Caso seja identificada alguma inconsistência nos dados apresentados, deverá ser comunicada ao amigo secreto do Ricardo Pinto, para a devida correção.
+          Nota: Caso seja identificada alguma inconsistência nos dados apresentados, deverá ser comunicada ao amigo secreto do Ricardo Pinto para a devida correção.
         </p>
       </div>
 
@@ -741,90 +779,163 @@
         <small>Atributos</small>
       </div>
 
-      <div class="stats">
-
-        <div class="stat">
-          <div class="name">Técnica</div>
-          <div class="value">99</div>
-          <div class="note">Classe não se ensina.</div>
+      <!-- Atributos técnico-táticos -->
+      <div class="attribute-group">
+        <div class="attribute-heading">
+          <h3>Técnico-táticos</h3>
+          <span></span>
         </div>
 
-        <div class="stat">
-          <div class="name">Confiança</div>
-          <div class="value">100</div>
-          <div class="note">Sabe bem aquilo que vale.</div>
-        </div>
+        <div class="stats">
 
-        <div class="stat warning">
-          <div class="name">Joelho</div>
-          <div class="value">-2</div>
-          <div class="note">Revisão técnica recomendada.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Técnica</div>
+            <div class="value">99</div>
+            <div class="note">A bola sabe perfeitamente a quem pertence.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Histórias</div>
-          <div class="value">∞</div>
-          <div class="note">Material para várias épocas.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Primeiro toque</div>
+            <div class="value">97</div>
+            <div class="note">Recebe como quem já sabe o que vai fazer a seguir.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Primeiro toque</div>
-          <div class="value">97</div>
-          <div class="note">A bola sabe onde ficar.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Visão de jogo</div>
+            <div class="value">98</div>
+            <div class="note">Antecipa jogadas e encontra espaços onde poucos os conseguem ver.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Visão de jogo</div>
-          <div class="value">98</div>
-          <div class="note">Vê espaços que mais ninguém vê.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Passe</div>
+            <div class="value">98</div>
+            <div class="note">Coloca a bola onde ela deve estar. O colega é que tem de acompanhar.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Classe</div>
-          <div class="value">99</div>
-          <div class="note">Um clássico nunca passa de moda.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Drible</div>
+            <div class="value">99</div>
+            <div class="note">Um adversário é apenas mais um obstáculo.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Humildade</div>
-          <div class="value">100</div>
-          <div class="note">Sem necessidade de exibir o currículo.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Finalização</div>
+            <div class="value">96</div>
+            <div class="note">Quando decide rematar, normalmente há perigo.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Boa gente</div>
-          <div class="value">100</div>
-          <div class="note">Daquelas pessoas que fazem bem ao balneário.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Posicionamento</div>
+            <div class="value">97</div>
+            <div class="note">Está quase sempre no sítio certo.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Espírito de equipa</div>
-          <div class="value">100</div>
-          <div class="note">Sempre pronto a ajudar os colegas.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Capacidade de decisão</div>
+            <div class="value">98</div>
+            <div class="note">Decide rápido. E raramente precisa de explicar porquê.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Inclusão</div>
-          <div class="value">100</div>
-          <div class="note">Ninguém fica de fora. Há sempre lugar para mais um.</div>
         </div>
-
-        <div class="stat special">
-          <div class="name">Influência no balneário</div>
-          <div class="value">99</div>
-          <div class="note">Uma referência dentro e fora de campo.</div>
-        </div>
-
-        <div class="stat warning">
-          <div class="name">Discrição ambiental</div>
-          <div class="value">12</div>
-          <div class="note">Deixa marca por onde passa. Nem sempre se vê, mas nota-se.</div>
-        </div>
-
       </div>
+
+      <!-- Atributos não tão técnico-táticos -->
+      <div class="attribute-group">
+        <div class="attribute-heading">
+          <h3>Não tão técnico-táticos</h3>
+          <span></span>
+        </div>
+
+        <div class="stats">
+          
+         <div class="stat">
+            <div class="name">Confiança</div>
+            <div class="value">100</div>
+            <div class="note">Entra em campo sem duvidar das próprias capacidades.</div>
+          </div>
+
+          <div class="stat">
+            <div class="name">Classe</div>
+            <div class="value">99</div>
+            <div class="note">Há coisas que não se ensinam.</div>
+          </div>
+
+          <div class="stat">
+            <div class="name">Gestão de esforço</div>
+            <div class="value">98</div>
+            <div class="note">Sabe exatamente quando acelerar… e quando não vale a pena.</div>
+          </div>
+          
+          <div class="stat special">
+            <div class="name">Humildade</div>
+            <div class="value">100</div>
+            <div class="note">Apesar de tudo o que já conquistou, continua a ser dos mais simples do balneário.</div>
+          </div>
+
+          
+          <div class="stat special">
+            <div class="name">Boa gente</div>
+            <div class="value">100</div>
+            <div class="note">Daquelas pessoas que fazem bem ao balneário.</div>
+          </div>
+
+          <div class="stat special">
+            <div class="name">Espírito de equipa</div>
+            <div class="value">100</div>
+            <div class="note">Sempre pronto a ajudar os colegas.</div>
+          </div>
+
+          <div class="stat special">
+            <div class="name">Influência no balneário</div>
+            <div class="value">99</div>
+            <div class="note">Uma referência dentro e fora de campo.</div>
+          </div>
+
+          <div class="stat special">
+            <div class="name">Histórias</div>
+            <div class="value">∞</div>
+            <div class="note">Há sempre mais uma história para contar.</div>
+          </div>
+
+          <div class="stat">
+            <div class="name">Discussão com o árbitro</div>
+            <div class="value">97</div>
+            <div class="note">Tem sempre argumentos preparados.</div>
+          </div>
+
+          <div class="stat">
+            <div class="name">Finta verbal</div>
+            <div class="value">99</div>
+            <div class="note">Sai de qualquer conversa com classe.</div>
+          </div>
+
+          <div class="stat warning">
+            <div class="name">Discrição ambiental</div>
+            <div class="value">12</div>
+            <div class="note">Deixa marca por onde passa. Nem sempre se vê, mas nota-se.</div>
+          </div>
+
+          <div class="stat warning">
+            <div class="name">Joelho</div>
+            <div class="value">-2</div>
+            <div class="note">A experiência é muita. A cartilagem já não acompanha.</div>
+          </div>
+
+        </div>
+      </div>
+
     </div>
   </section>
 
+  <section id="galeria">
+    <div class="container">
+      <div class="section-heading">
+        <small>Arquivo histórico</small>
+      </div>
+
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
 
   <section id="momento">
     <div class="container">
@@ -867,6 +978,51 @@
 </div>
 
 <script>
+  const gallery = document.getElementById("gallery");
+
+  const captions = [
+    "A qualidade já vinha de trás.",
+    "Mais um capítulo da carreira.",
+    "Quando a bola obedece.",
+    "Experiência acumulada.",
+    "O número 20 em ação.",
+    "Classe dentro de campo.",
+    "Um toque de magia.",
+    "Sempre no sítio certo.",
+    "Futsal no sangue.",
+    "Mais um momento para o arquivo.",
+    "A experiência faz a diferença.",
+    "Não é para todos.",
+    "O jogo vê-se de outra maneira.",
+    "Um talento reconhecido.",
+    "Sempre pronto para competir.",
+    "O respeito conquista-se.",
+    "Mais uma história para contar.",
+    "A qualidade mantém-se.",
+    "Continua em atividade."
+  ];
+
+  for (let i = 1; i <= 19; i++) {
+    const card = document.createElement("div");
+    card.className = "photo";
+
+    const img = document.createElement("img");
+    img.src = `images/photo${i}.png`;
+    img.alt = `Ricardo Pinto - fotografia ${i}`;
+    img.loading = "lazy";
+    img.className = "zoomable";
+
+    const caption = document.createElement("div");
+    caption.className = "photo-caption";
+    caption.textContent = captions[i - 1];
+
+    img.onerror = () => card.remove();
+
+    card.appendChild(img);
+    card.appendChild(caption);
+    gallery.appendChild(card);
+  }
+
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
 
