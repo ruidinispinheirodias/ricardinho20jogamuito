@@ -576,7 +576,6 @@
     <nav>
       <a href="#historia">Percurso</a>
       <a href="#estado">Atributos</a>
-      <a href="#galeria">Arquivo</a>
       <a href="#momento">O momento</a>
     </nav>
   </div>
@@ -927,16 +926,6 @@
     </div>
   </section>
 
-  <section id="galeria">
-    <div class="container">
-      <div class="section-heading">
-        <small>Arquivo histórico</small>
-      </div>
-
-      <div class="gallery" id="gallery"></div>
-    </div>
-  </section>
-
   <section id="momento">
     <div class="container">
       <div class="section-heading">
@@ -968,7 +957,7 @@
 <footer>
   RICARDINHO 20 · PERFIL NÃO OFICIAL
   <span class="copyright">
-    © 2026 — Todos os direitos reservados ao amigo secreto. Qualquer utilização indevida será devidamente investigada.
+    © 2026 - Todos os direitos reservados ao amigo secreto de Ricardo Pinto. Qualquer utilização indevida será devidamente penalizada com a ingestão de um shot de CRF.
   </span>
 </footer>
 
@@ -978,51 +967,6 @@
 </div>
 
 <script>
-  const gallery = document.getElementById("gallery");
-
-  const captions = [
-    "A qualidade já vinha de trás.",
-    "Mais um capítulo da carreira.",
-    "Quando a bola obedece.",
-    "Experiência acumulada.",
-    "O número 20 em ação.",
-    "Classe dentro de campo.",
-    "Um toque de magia.",
-    "Sempre no sítio certo.",
-    "Futsal no sangue.",
-    "Mais um momento para o arquivo.",
-    "A experiência faz a diferença.",
-    "Não é para todos.",
-    "O jogo vê-se de outra maneira.",
-    "Um talento reconhecido.",
-    "Sempre pronto para competir.",
-    "O respeito conquista-se.",
-    "Mais uma história para contar.",
-    "A qualidade mantém-se.",
-    "Continua em atividade."
-  ];
-
-  for (let i = 1; i <= 19; i++) {
-    const card = document.createElement("div");
-    card.className = "photo";
-
-    const img = document.createElement("img");
-    img.src = `images/photo${i}.png`;
-    img.alt = `Ricardo Pinto - fotografia ${i}`;
-    img.loading = "lazy";
-    img.className = "zoomable";
-
-    const caption = document.createElement("div");
-    caption.className = "photo-caption";
-    caption.textContent = captions[i - 1];
-
-    img.onerror = () => card.remove();
-
-    card.appendChild(img);
-    card.appendChild(caption);
-    gallery.appendChild(card);
-  }
-
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
 
