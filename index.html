@@ -323,6 +323,31 @@
       margin-top: 5px;
     }
 
+    /* Atributos */
+
+    .attribute-group + .attribute-group {
+      margin-top: 42px;
+    }
+
+    .attribute-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .attribute-heading h3 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+
+    .attribute-heading span {
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -337,6 +362,14 @@
       min-height: 125px;
     }
 
+    .stat .name {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
+    }
+
     .stat .value {
       font-size: 38px;
       line-height: 1.1;
@@ -344,18 +377,10 @@
       color: var(--yellow);
     }
 
-    .stat .name {
-      font-size: 12px;
-      text-transform: uppercase;
-      font-weight: 900;
-      margin-top: 9px;
-      letter-spacing: .5px;
-    }
-
     .stat .note {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 7px;
     }
 
     .stat.special .value { color: var(--cyan); }
@@ -754,87 +779,156 @@
         <small>Atributos</small>
       </div>
 
-      <div class="stats">
-
-        <div class="stat">
-          <div class="name">Técnica</div>
-          <div class="value">99</div>
-          <div class="note">Classe não se ensina.</div>
+      <!-- Atributos técnico-táticos -->
+      <div class="attribute-group">
+        <div class="attribute-heading">
+          <h3>⚽ Técnico-táticos</h3>
+          <span></span>
         </div>
 
-        <div class="stat">
-          <div class="name">Confiança</div>
-          <div class="value">100</div>
-          <div class="note">Sabe bem aquilo que vale.</div>
-        </div>
+        <div class="stats">
 
-        <div class="stat warning">
-          <div class="name">Joelho</div>
-          <div class="value">-2</div>
-          <div class="note">Revisão técnica recomendada.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Técnica</div>
+            <div class="value">99</div>
+            <div class="note">A bola sabe perfeitamente a quem pertence.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Histórias</div>
-          <div class="value">∞</div>
-          <div class="note">Material para várias épocas.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Primeiro toque</div>
+            <div class="value">97</div>
+            <div class="note">Recebe como quem já sabe o que vai fazer a seguir.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Primeiro toque</div>
-          <div class="value">97</div>
-          <div class="note">A bola sabe onde ficar.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Visão de jogo</div>
+            <div class="value">98</div>
+            <div class="note">Antecipa jogadas e encontra espaços onde poucos os conseguem ver.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Visão de jogo</div>
-          <div class="value">98</div>
-          <div class="note">Vê espaços que mais ninguém vê.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Confiança</div>
+            <div class="value">100</div>
+            <div class="note">Entra em campo sem duvidar das próprias capacidades.</div>
+          </div>
 
-        <div class="stat">
-          <div class="name">Classe</div>
-          <div class="value">99</div>
-          <div class="note">Um clássico nunca passa de moda.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Classe</div>
+            <div class="value">99</div>
+            <div class="note">Há coisas que não se ensinam.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Humildade</div>
-          <div class="value">100</div>
-          <div class="note">Sem necessidade de exibir o currículo.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Gestão de esforço</div>
+            <div class="value">98</div>
+            <div class="note">Sabe exatamente quando acelerar… e quando não vale a pena.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Boa gente</div>
-          <div class="value">100</div>
-          <div class="note">Daquelas pessoas que fazem bem ao balneário.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Visão periférica</div>
+            <div class="value">99</div>
+            <div class="note">Consegue acompanhar tudo o que acontece à sua volta, mesmo quando parece estar noutra conversa.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Espírito de equipa</div>
-          <div class="value">100</div>
-          <div class="note">Sempre pronto a ajudar os colegas.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Passe</div>
+            <div class="value">98</div>
+            <div class="note">Coloca a bola onde ela deve estar. O colega é que tem de acompanhar.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Inclusão</div>
-          <div class="value">100</div>
-          <div class="note">Ninguém fica de fora. Há sempre lugar para mais um.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Drible</div>
+            <div class="value">99</div>
+            <div class="note">Um adversário é apenas mais um obstáculo.</div>
+          </div>
 
-        <div class="stat special">
-          <div class="name">Influência no balneário</div>
-          <div class="value">99</div>
-          <div class="note">Uma referência dentro e fora de campo.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Finalização</div>
+            <div class="value">96</div>
+            <div class="note">Quando decide rematar, normalmente há perigo.</div>
+          </div>
 
-        <div class="stat warning">
-          <div class="name">Discrição ambiental</div>
-          <div class="value">12</div>
-          <div class="note">Deixa marca por onde passa. Nem sempre se vê, mas nota-se.</div>
-        </div>
+          <div class="stat">
+            <div class="name">Posicionamento</div>
+            <div class="value">97</div>
+            <div class="note">Está quase sempre no sítio certo.</div>
+          </div>
 
+          <div class="stat">
+            <div class="name">Capacidade de decisão</div>
+            <div class="value">98</div>
+            <div class="note">Decide rápido. E raramente precisa de explicar porquê.</div>
+          </div>
+
+        </div>
       </div>
+
+      <!-- Atributos não tão técnico-táticos -->
+      <div class="attribute-group">
+        <div class="attribute-heading">
+          <h3>🍻 Não tão técnico-táticos</h3>
+          <span></span>
+        </div>
+
+        <div class="stats">
+
+          <div class="stat special">
+            <div class="name">Humildade</div>
+            <div class="value">100</div>
+            <div class="note">Apesar de tudo o que já conquistou, continua a ser dos mais simples do balneário.</div>
+          </div>
+
+          <div class="stat special">
+            <div class="name">Boa gente</div>
+            <div class="value">100</div>
+            <div class="note">Daquelas pessoas que fazem bem ao balneário.</div>
+          </div>
+
+          <div class="stat special">
+            <div class="name">Espírito de equipa</div>
+            <div class="value">100</div>
+            <div class="note">Sempre pronto a ajudar os colegas.</div>
+          </div>
+
+          <div class="stat special">
+            <div class="name">Influência no balneário</div>
+            <div class="value">99</div>
+            <div class="note">Uma referência dentro e fora de campo.</div>
+          </div>
+
+          <div class="stat special">
+            <div class="name">Histórias</div>
+            <div class="value">∞</div>
+            <div class="note">Há sempre mais uma história para contar.</div>
+          </div>
+
+          <div class="stat">
+            <div class="name">Discussão com o árbitro</div>
+            <div class="value">97</div>
+            <div class="note">Tem sempre argumentos preparados.</div>
+          </div>
+
+          <div class="stat">
+            <div class="name">Finta verbal</div>
+            <div class="value">99</div>
+            <div class="note">Sai de qualquer conversa com classe.</div>
+          </div>
+
+          <div class="stat warning">
+            <div class="name">Discrição ambiental</div>
+            <div class="value">12</div>
+            <div class="note">Deixa marca por onde passa. Nem sempre se vê, mas nota-se.</div>
+          </div>
+
+          <div class="stat warning">
+            <div class="name">Joelho</div>
+            <div class="value">-2</div>
+            <div class="note">A experiência é muita. A cartilagem já não acompanha.</div>
+          </div>
+
+        </div>
+      </div>
+
     </div>
   </section>
 
